@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proefexamen Wiskunde 4 EMT</title>
+<style>
+:root{--bg:#f1f5f4;--card:#fff;--ink:#1f2328;--muted:#5d646e;--line:#dbe3e1;--acc:#0f766e;--acc-ink:#fff;--soft:#e2f3f0;
+--ok:#1d7a46;--okbg:#e7f4ec;--bad:#b42318;--badbg:#fdecea;--f1:#1d5fb8;--f2:#c2410c;--grid:#d3dad9}
+@media (prefers-color-scheme:dark){:root{--bg:#141719;--card:#1f2427;--ink:#ecebe7;--muted:#a3a7ae;--line:#353c3f;--acc:#4fc3b5;--acc-ink:#10201e;--soft:#1b302e;
+--ok:#4cc38a;--okbg:#16342a;--bad:#f2786c;--badbg:#3b1d1b;--f1:#7db4f5;--f2:#f5a05c;--grid:#3a4245}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+header h1{font-size:1.15rem;margin:0}
+header span{color:var(--muted);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+h2{margin:0 0 8px;font-size:1.4rem}
+p{margin:.4em 0 .8em}
+.muted{color:var(--muted)}
+ul.topics{margin:.3em 0 1em;padding-left:1.2em}
+ul.topics ul{padding-left:1.1em;color:var(--muted);font-size:.92rem}
+input[inputmode]{font:inherit;width:100%;min-width:0;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus{outline:none;border-color:var(--acc)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;color:var(--acc);background:var(--soft);padding:2px 9px;border-radius:99px;margin-bottom:8px}
+.qtext{font-size:1.05rem}
+.m{white-space:nowrap}
+.eq{display:block;font-size:1.15rem;font-weight:600;margin:10px 0 6px;text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;font-size:.86em;margin:0 2px}
+.fr i{font-style:normal;padding:0 3px}
+.fr i+i{border-top:1.5px solid currentColor}
+.choices{display:grid;gap:8px;margin-top:12px}
+.choice{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:12px}
+.choice .k{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.choice.sel{border-color:var(--acc);background:var(--soft)}
+.choice.sel .k{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.choice>span:last-child{flex:1;min-width:0}
+.choices.figs{grid-template-columns:1fr 1fr}
+.choices.figs svg.fig{margin:0 auto}
+@media (max-width:560px){.choices.figs{grid-template-columns:1fr}}
+.numrow{display:flex;align-items:center;gap:8px;margin-top:12px}
+.numrow input{max-width:190px}
+.numrow b{font-size:1.05rem}
+.numrow .pm{padding:10px 12px;font-weight:700;flex:none}
+svg.fig{display:block;width:100%;height:auto;margin:10px auto 4px;background:var(--card);border-radius:6px}
+svg.fig text{font:600 13px system-ui,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:3.5px;stroke-linejoin:round}
+svg.fig text.tk{font-weight:500;font-size:11.5px;fill:var(--ink);stroke-width:2.4px}
+svg.fig text.ll{font-size:15px;font-style:italic;font-weight:700}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.dots button{width:34px;height:34px;padding:0;font-size:.8rem;border-radius:8px}
+.dots button.ans{margin:0;background:var(--soft);border-color:var(--acc)}
+.dots button.cur{outline:2px solid var(--acc);outline-offset:1px}
+.score{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px}
+.tbl td{padding:6px 0;border-bottom:1px solid var(--line)}
+.tbl td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.sub td{font-size:.92rem;color:var(--muted)}
+.tbl tr.sub td:first-child{padding-left:14px}
+.dt,.tv{border-collapse:collapse;margin:12px auto 4px;font-variant-numeric:tabular-nums}
+.dt td,.dt th{border:1px solid var(--line);padding:5px 12px;text-align:center}
+.dt th{background:var(--soft);font-weight:600;font-size:.9rem}
+.dt.hor th{text-align:left}
+.dt.hor td{min-width:40px}
+.dt td.vr,.tv td.vr{color:var(--acc);font-weight:800}
+.cap{text-align:center;font-size:.82rem;color:var(--muted);margin:2px 0 6px}
+.tv th{font-weight:600;font-style:italic;border-right:1.5px solid var(--ink);padding:4px 12px}
+.tv td{padding:4px 10px;text-align:center;min-width:42px}
+.tv tr:first-child th,.tv tr:first-child td{border-bottom:1.5px solid var(--ink)}
+.choice .dt,.choice .tv,.ans .dt,.ans .tv{margin:0}
+.choice .dt td,.choice .dt th{padding:4px 8px}
+.raw{font-variant-numeric:tabular-nums;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0;word-spacing:.35em}
+.rev{border-left:4px solid var(--line);margin-top:14px}
+.rev.ok{border-left-color:var(--ok)}
+.rev.bad{border-left-color:var(--bad)}
+.verd{font-weight:700}
+.ok .verd{color:var(--ok)}
+.bad .verd{color:var(--bad)}
+.ans{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.95rem}
+.ans svg.fig{max-width:250px!important;margin:6px 0 0}
+.ans .dt,.ans .tv{background:var(--card);margin-top:6px}
+.ans.mine{background:var(--bg)}
+.rev.ok .ans.mine{background:var(--okbg)}
+.rev.bad .ans.mine{background:var(--badbg)}
+.ans.right{background:var(--okbg)}
+.uitleg{margin-top:10px;font-size:.95rem;color:var(--muted)}
+.uitleg .fr{color:inherit}
+.hist{font-size:.9rem;margin-top:10px}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.gg>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.gg b.h{font-size:.85rem;color:var(--acc);text-transform:uppercase;letter-spacing:.03em}
+.gg ul{margin:4px 0 0;padding-left:1.1em}
+.gg li{margin:2px 0}
+@media (max-width:480px){.gg{grid-template-columns:1fr}.card{padding:16px}}
+.tip,.rond{margin-top:8px;font-size:.88rem;color:var(--muted)}
+.hint{font-size:.85rem;color:var(--muted);margin-top:6px}
+.warn{font-size:.88rem;color:var(--bad);margin-top:6px;min-height:1.2em}
+.ask{margin-top:16px;padding:12px;border-radius:10px;background:var(--soft);border:1px solid var(--acc)}
+.small{font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Proefexamen Wiskunde</h1><span>4 EMT</span></header>
+  <main id="app"></main>
+</div>
+<script>
+'use strict';
+/* ===== Instellingen ===== */
+const NTFY_TOPIC = 'wisk4emt-zumfzvjrhg';        // uitslagen gaan naar https://ntfy.sh/<topic> (zonder naam)
+const LOKAAL = ['localhost','127.0.0.1','[::1]',''].includes(location.hostname);   // lokaal: niets versturen
+const TEST = new URLSearchParams(location.search).has('test');                      // ?test: eigen opslag, titel met TEST
+const KEY = 'wis4_' + (TEST?'test_':'');         // voorvoegsel localStorage
+const CH = {A:'1 Eerstegraadsfuncties', B:'2 Vergelijkingen en ongelijkheden', C:'3 Statistiek met gegroepeerde gegevens'};
+const TOPICS = {
+  A1:'f(x) = ax en richtingscoëfficiënt', A2:'f(x) = ax + b', A3:'Functievoorschriften opstellen',
+  B1:'Vergelijkingen grafisch oplossen', B2:'Ongelijkheden grafisch oplossen', B3:'Ongelijkheden met het tekenverloop',
+  C1:'Gegroepeerde gegevens', C2:'Centrummaten', C3:'Spreidingsmaten'};
+const QUOTA = {A1:2, A2:3, A3:2, B1:2, B2:2, B3:2, C1:3, C2:2, C3:2};               // 20 vragen
+
+/* ===== Hulpfuncties ===== */
+const rnd = (a,b,s=1) => +(a + s*Math.floor(Math.random()*(Math.round((b-a)/s)+1))).toFixed(6);
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const rnz = (a,b) => { let v; do v=rnd(a,b); while(v===0); return v; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MIN = '−';
+/* getal → tekst met decimale komma en echt minteken */
+const N = (x,d=6) => { const r=Math.round(x*10**d)/10**d; return (r<0?MIN:'')+String(Math.abs(r)).replace('.',','); };
+/* exacte breuken */
+const gcd = (a,b) => b ? gcd(b,a%b) : a;
+const R = (n,d=1) => { if(typeof n==='object') return n; if(d<0){n=-n;d=-d;} const k=gcd(Math.abs(n),d)||1; return {n:(n/k)||0,d:d/k}; };
+const add=(p,q)=>(p=R(p),q=R(q),R(p.n*q.d+q.n*p.d,p.d*q.d)), neg=p=>(p=R(p),R(-p.n,p.d)), sub=(p,q)=>add(p,neg(q));
+const mul=(p,q)=>(p=R(p),q=R(q),R(p.n*q.n,p.d*q.d)), div=(p,q)=>(p=R(p),q=R(q),R(p.n*q.d,p.d*q.n)), val=p=>(p=R(p),p.n/p.d), eq=(p,q)=>(p=R(p),q=R(q),p.n===q.n&&p.d===q.d);
+const dec = x => { const s=Math.round(x*1e6); return R(s,1e6); };      // kommagetal → exacte breuk
+const isInt = p => R(p).d===1;
+const frac = (n,d) => `<span class="fr"><i>${n}</i><i>${d}</i></span>`;
+const abs_ = p => { p=R(p); return p.d===1 ? String(Math.abs(p.n)) : frac(Math.abs(p.n),p.d); };
+const H = p => { p=R(p); return (p.n<0?MIN:'')+abs_(p); };                             // weergave met gestapelde breuk
+const P = p => { p=R(p); return p.n<0?`(${H(p)})`:H(p); };                             // tussen haakjes als negatief
+const T = p => { p=R(p); return (p.n<0?MIN:'')+Math.abs(p.n)+(p.d>1?'/'+p.d:''); };   // platte tekst
+const term = (a,v) => { a=R(a); return (a.n<0?MIN:'')+((Math.abs(a.n)===1&&a.d===1)?v:abs_(a)+v); };
+/* ax + b netjes: geen 1x, 0x of + −3 */
+const vs = (a,b,v='x') => { a=R(a); b=R(b); if(a.n===0) return H(b); let s=term(a,v); if(b.n!==0) s+=(b.n<0?` ${MIN} `:' + ')+abs_(b); return s; };
+const m_ = s => `<span class="m">${s}</span>`;
+const F = (a,b,nm='f') => m_(`${nm}(x) = ${vs(a,b)}`);
+const pt = (x,y) => `<span class="m">(${H(x)}, ${H(y)})</span>`;
+const others = (ok,cands,n=3) => { const r=[...new Set(cands)].filter(c=>c!==ok).slice(0,n); if(r.length<n) throw Error('te weinig afleiders'); return r; };
+
+/* Rekenvraag. ans: exacte breuk/getal. o.dec: afgerond antwoord met vermelde marge. */
+function num(text, ans, unit, uitleg, o={}){
+  const box = o.geg ? `<div class="gg"><div><b class="h">Gegeven</b><ul>${o.geg.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><b class="h">Gevraagd</b><ul><li>${o.gevr}</li></ul></div></div>` : '';
+  const q={type:'num', text, gg:box, unit:unit||'', uitleg, svg:o.svg||''};
+  if(o.tip) q.gg+=`<div class="tip">Tip: ${o.tip}</div>`;
+  if(o.dec!=null){ q.dec=o.dec; q.answer=+(Math.round(ans*10**o.dec)/10**o.dec).toFixed(o.dec); q.tol=10**-o.dec; q.gg+=`<div class="rond">Rond af op ${o.dec} decimalen. Een afrondingsverschil van ${N(q.tol)} wordt aanvaard.</div>`; }
+  else q.answer=R(ans);
+  return q;
+}
+function mc(text, correct, wrong, uitleg, o={}){
+  let ch=shuffle([correct,...wrong]); if(o.sorted) ch=o.sorted.filter(x=>ch.includes(x));
+  return {type:'mc', text, choices:ch, correct:ch.indexOf(correct), uitleg, svg:o.svg||'', gg:o.gg||'', figs:o.figs||'', labels:o.lab?ch.map(o.lab):null};
+}
+function tf(list){ const [t,w,u]=pick(list); return {type:'mc', tf:true, text:'<b>Waar of onwaar?</b> '+t, choices:['Waar','Onwaar'], correct:w?0:1, uitleg:u, svg:'', gg:''}; }
+
+/* ===== Grafieken en tabellen ===== */
+/* lines: [{a,b,lab,col}]; venster in eenheden, sx/sy = stap per hokje */
+function plot(o){
+  const {x0=-6,x1=6,y0=-6,y1=6,sx=1,sy=1,u=27,lines=[],xl='x',yl='y'}=o, uy=o.uy||u, q1=x0>=0;
+  const nx=Math.round((x1-x0)/sx), ny=Math.round((y1-y0)/sy), mL=q1?40:12, mR=20, mT=q1?30:20, mB=q1?44:12;
+  const X=v=>+(mL+(v-x0)/sx*u).toFixed(2), Y=v=>+(mT+(y1-v)/sy*uy).toFixed(2), W=mL+nx*u+mR, HH=mT+ny*uy+mB;
+  let d=''; for(let i=0;i<=nx;i++) d+=`M${X(x0+i*sx)} ${Y(y0)}V${Y(y1)}`; for(let j=0;j<=ny;j++) d+=`M${X(x0)} ${Y(y0+j*sy)}H${X(x1)}`;
+  let s=`<path d="${d}" stroke="var(--grid)" stroke-width="1" fill="none"/>`;
+  const ax=X(0), ay=Y(0), xe=X(x1)+9, ye=Y(y1)-9;
+  s+=`<path d="M${X(x0)} ${ay}H${xe}M${ax} ${Y(y0)}V${ye}" stroke="var(--ink)" stroke-width="1.6" fill="none"/><path d="M${xe+6} ${ay}l-8 -4v8zM${ax} ${ye-6}l-4 8h8z" fill="var(--ink)"/>`;
+  let tk=''; for(let i=0;i<=nx;i++){ const v=+(x0+i*sx).toFixed(6); if(v!==0||q1) tk+=`<text class="tk tx" x="${X(v)}" y="${ay+14}" text-anchor="middle">${N(v)}</text>`; }
+  for(let j=0;j<=ny;j++){ const v=+(y0+j*sy).toFixed(6); if(v!==0||q1) tk+=`<text class="tk ty" x="${ax-5}" y="${Y(v)+4}" text-anchor="end">${N(v)}</text>`; }
+  if(!q1) tk+=`<text class="tk" x="${ax-5}" y="${ay+14}" text-anchor="end">0</text>`;
+  let ls='', ends=[];
+  for(const L of lines){
+    const a=val(L.a), b=val(L.b), eps=1e-9;
+    let xs=[x0,x1]; if(a!==0) xs.push((y0-b)/a,(y1-b)/a);
+    xs=xs.filter(x=>x>=x0-eps&&x<=x1+eps&&a*x+b>=y0-eps&&a*x+b<=y1+eps).sort((p,q)=>p-q);
+    if(xs.length<2||xs[xs.length-1]-xs[0]<0.5*sx) throw Error('rechte buiten beeld');
+    const p=[xs[0],xs[xs.length-1]].map(x=>[X(x),Y(a*x+b)]);
+    ls+=`<line class="ln" x1="${p[0][0]}" y1="${p[0][1]}" x2="${p[1][0]}" y2="${p[1][1]}" stroke="${L.col||'var(--f1)'}" stroke-width="2.6" stroke-linecap="round"/>`;
+    ends.push(p);
+  }
+  /* labels: kies de lijnuiteinden die het verst uit elkaar liggen */
+  const labs=lines.map((L,i)=>L.lab?i:-1).filter(i=>i>=0);
+  if(labs.length){
+    const cand=i=>[0,1].flatMap(e=>{ const p=ends[i][e], o2=ends[i][1-e], len=Math.hypot(o2[0]-p[0],o2[1]-p[1]), t=24/len, bx=p[0]+(o2[0]-p[0])*t, by=p[1]+(o2[1]-p[1])*t, nx_=-(o2[1]-p[1])/len, ny_=(o2[0]-p[0])/len;
+      return [1,-1].map(k=>[bx+k*15*nx_, by+k*15*ny_]); }).filter(p=>p[0]>X(x0)+6&&p[0]<X(x1)-6&&p[1]>Y(y1)+8&&p[1]<Y(y0)-4&&Math.abs(p[0]-ax)>12&&Math.abs(p[1]-ay)>12);
+    const dist=(p,i)=>{ const [A,B]=ends[i], l=Math.hypot(B[0]-A[0],B[1]-A[1]); return Math.abs((B[0]-A[0])*(A[1]-p[1])-(A[0]-p[0])*(B[1]-A[1]))/l; };
+    for(const i of labs){ const c=cand(i); if(!c.length) throw Error('geen plaats voor label');
+      const sc=p=>Math.min(60,...lines.map((_,j)=>j===i?60:dist(p,j)))+0.02*Math.abs(p[0]-ax); c.sort((p,q)=>sc(q)-sc(p));
+      if(sc(c[0])<14) throw Error('label te dicht bij andere rechte');
+      ls+=`<text class="ll" x="${c[0][0].toFixed(1)}" y="${(c[0][1]+5).toFixed(1)}" text-anchor="middle" style="fill:${lines[i].col||'var(--f1)'}">${lines[i].lab}</text>`; }
+  }
+  const al = q1 ? `<text x="${X(x1)+12}" y="${HH-8}" text-anchor="end" fill="var(--ink)">${xl}</text><text x="${4}" y="14" fill="var(--ink)">${yl}</text>`
+                : `<text x="${W-9}" y="${ay-9}" text-anchor="middle" fill="var(--ink)">${xl}</text><text x="${ax+9}" y="13" fill="var(--ink)">${yl}</text>`;
+  return `<svg class="fig" role="img" aria-label="grafiek" viewBox="0 0 ${W} ${HH}" style="max-width:${Math.round(W*1.12)}px" xmlns="http://www.w3.org/2000/svg">${s}${ls}${tk}${al}</svg>`;
+}
+const big1 = (a,b,lab='f') => plot({lines:[{a,b,lab}]});
+const big2 = (a,b,c,d) => plot({lines:[{a,b,lab:'f'},{a:c,b:d,lab:'g',col:'var(--f2)'}]});
+const mini = (a,b) => plot({x0:-5,x1:5,y0:-5,y1:5,u:22,lines:[{a,b}]});
+const horTab = (xs,ys,r2='f(x)') => `<table class="dt hor"><tr><th>x</th>${xs.map(x=>`<td>${x==='?'?'?':H(x)}</td>`).join('')}</tr><tr><th>${r2}</th>${ys.map(y=>y==='?'?'<td class="vr">?</td>':`<td>${H(y)}</td>`).join('')}</tr></table>`;
+/* tekenverloop van een eerstegraadsfunctie met nulwaarde x0 (p: a > 0) */
+const tv = (x0,p,h={}) => `<table class="tv"><tr><th>x</th><td></td>${h.x?'<td class="vr">?</td>':`<td>${H(x0)}</td>`}<td></td></tr><tr><th>f(x)</th><td>${p?MIN:'+'}</td><td>0</td><td>${p?'+':MIN}</td></tr></table>`;
+const tvLab = (x0,p) => `tekenverloop ${p?MIN:'+'} 0 ${p?'+':MIN} met nulwaarde ${T(x0)}`;
+/* tabel van een verdeling in klassen */
+const kl = k => `<span class="m">[${N(k.l)}, ${N(k.r)}[</span>`;
+const capKl = k => `${kl(k)} betekent: ${N(k.l)} hoort erbij, ${N(k.r)} niet.`;
+function freqTab(D,cols){   // cols: [kop, rij=>tekst]
+  return `<table class="dt"><tr><th>${D.c.kop} (${D.c.u})</th>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr>${D.k.map((k,i)=>`<tr><td>${kl(k)}</td>${cols.map(c=>{const t=c[1](k,i);return t==='?'?'<td class="vr">?</td>':`<td>${t}</td>`;}).join('')}</tr>`).join('')}</table><div class="cap">${capKl(D.k[0])}</div>`;
+}
+const AF = ['absolute frequentie', k=>k.f];
+const CTX = [
+  {wie:'leerlingen',g:'reistijd',de:'de',kop:'Reistijd',u:'min',st:[0],br:[4,5,6,10]},
+  {wie:'leerlingen',g:'lengte',de:'de',kop:'Lengte',u:'cm',st:[145,150,155],br:[4,5,8]},
+  {wie:'pakjes',g:'massa',de:'de',kop:'Massa',u:'kg',st:[0,1,2],br:[2,4]},
+  {wie:'auto’s',g:'snelheid',de:'de',kop:'Snelheid',u:'km/u',st:[30,40,50],br:[10]},
+  {wie:'batterijen',g:'levensduur',de:'de',kop:'Levensduur',u:'uur',st:[10,20],br:[4,6,10]},
+  {wie:'gezinnen',g:'waterverbruik per dag',de:'het',kop:'Waterverbruik',u:'liter',st:[40,60,80],br:[20,40]},
+];
+function dataset(o={}){
+  for(let t=0;t<600;t++){
+    const c=pick(CTX), st=pick(c.st), br=pick(c.br), n=pick(o.n||[20,25,40,50]), K=o.K||5;
+    const pk=rnd(1,K-2), w=Array.from({length:K},(_,i)=>rnd(2,5)+Math.max(0,6-3*Math.abs(i-pk))), sw=w.reduce((s,x)=>s+x,0);
+    const fr=w.map(x=>Math.max(1,Math.round(x*n/sw))); fr[pk]+=n-fr.reduce((s,x)=>s+x,0);
+    const mx=Math.max(...fr); if(fr.some(x=>x<1)||fr.filter(x=>x===mx).length>1) continue;
+    let cu=0; const k=fr.map((f,i)=>{ cu+=f; const l=st+i*br; return {l,r:l+br,m:l+br/2,f,cu}; });
+    const som=k.reduce((s,x)=>s+x.f*x.m,0), D={c,k,n,st,br,som,gem:som/n};
+    if(o.ok && !o.ok(D)) continue;
+    D.txt=`De tabel toont ${c.de} ${c.g} van ${n} ${c.wie}.`;
+    return D;
+  }
+  throw Error('geen dataset');
+}
+/* de waarde bij deel p (0,25 / 0,5 / 0,75) ligt duidelijk ín een klasse: geen enkele cumulatieve frequentie dicht bij p·n */
+const klaar = (D,p) => D.k.every(k=>Math.abs(k.cu-p*D.n)>1);
+const klasseBij = (D,p) => D.k.find(k=>k.cu>p*D.n);
+const netGem = D => Math.abs(D.gem*100-Math.round(D.gem*100))<1e-9;
+const klKeuze = (D,ok) => { const s=D.k.map(kl); return [others(kl(ok),s,D.k.length-1),{sorted:s}]; };   // alle klassen, in volgorde
+
+/* ===== Keuzelijsten ===== */
+const SL_INT=[-3,-2,-1,1,2,3].map(x=>R(x));
+const SL_HALF=[R(1,2),R(-1,2),R(3,2),R(-3,2)];
+const SL_DERDE=[R(1,3),R(-1,3),R(2,3),R(-2,3)];
+const SL_GRAF=[...SL_INT,...SL_HALF,...SL_DERDE];
+const SL_MINI=[...SL_INT,R(1,2),R(-1,2)];
+const ONG = {'>':'&gt;','<':'&lt;','≥':'≥','≤':'≤'}, FLIP={'>':'<','<':'>','≥':'≤','≤':'≥'}, INC={'>':'≥','≥':'>','<':'≤','≤':'<'};
+const xo = (s,p) => `<span class="m">x ${ONG[s]} ${H(p)}</span>`;
+const ONGK = ['>','<','≥','≤'];
+/* oplossing van a·x + b (s) 0 met nulwaarde x0 */
+const oplDir = (a,s) => val(a)>0 ? s : FLIP[s];
+const ongOpt = (s,p,alt) => { const c=xo(s,p); return others(c,[xo(FLIP[s],p), ...(alt!=null&&!eq(alt,p)?[xo(s,alt)]:[]), xo(INC[s],p), xo(FLIP[INC[s]],p)]); };
+const boven = s => ({'>':'boven','<':'onder','≥':'op of boven','≤':'op of onder'}[s]);
+
+/* lineaire groei: f(x) = a·x + b */
+const GROEI = [
+  {v:(a,b)=>`Een plant is nu ${b} cm hoog. Ze groeit elke week ${N(Math.abs(a))} cm.`, g:'de hoogte (in cm)', u:'cm', tu:'weken', t1:'week', wat:'De hoogte van een plant', a:[2,3,4,5,1.5,2.5], b:[8,10,12,15,18,20], mt:8},
+  {v:(a,b)=>`In een regenton zit ${b} liter water. Er komt elke minuut ${N(Math.abs(a))} liter bij.`, g:'de hoeveelheid water (in liter)', u:'liter', tu:'minuten', t1:'minuut', wat:'De hoeveelheid water in een regenton', a:[4,5,6,8,12,2.5], b:[10,15,20,30,50], mt:15},
+  {v:(a,b)=>`In een spaarpot zit ${b} euro. Er komt elke week ${N(Math.abs(a))} euro bij.`, g:'het bedrag (in euro)', u:'euro', tu:'weken', t1:'week', wat:'Het bedrag in een spaarpot', a:[5,8,10,12,15,7.5], b:[20,25,40,60,75], mt:12},
+  {v:(a,b)=>`Een kaars is ${b} cm lang. Als ze brandt, wordt ze elk uur ${N(Math.abs(a))} cm korter.`, g:'de lengte van de kaars (in cm)', u:'cm', tu:'uur', t1:'uur', wat:'De lengte van een brandende kaars', a:[-2,-3,-1.5,-2.5], b:[20,24,28,30], mt:6, af:1},
+  {v:(a,b)=>`Een zwembad bevat ${b} m³ water. Het loopt leeg: elk uur verdwijnt er ${N(Math.abs(a))} m³.`, g:'de hoeveelheid water (in m³)', u:'m³', tu:'uur', t1:'uur', wat:'De hoeveelheid water in een leeglopend zwembad', a:[-4,-5,-6,-8], b:[80,90,100,120], mt:9, af:1},
+  {v:(a,b)=>`Een taxirit kost ${b} euro vaste kosten, plus ${N(Math.abs(a))} euro per km.`, g:'de prijs (in euro)', u:'euro', tu:'km', t1:'km', wat:'De prijs van een taxirit', a:[2,3,1.5,2.5], b:[4,5,6,8], mt:20},
+];
+function groei(intA){ const c=pick(GROEI), a=pick(intA?c.a.filter(Number.isInteger):c.a), b=pick(c.b.filter(x=>x!==Math.abs(a))); return {c,a,b,A:dec(a),txt:c.v(a,b),x:`x = ${c.tu==='km'?'het aantal km':'het aantal '+c.tu}`}; }
+const FD = (a,b) => m_(`f(x) = ${(a<0?MIN:'')+(Math.abs(a)===1?'':N(Math.abs(a)))}x${b===0?'':(b<0?` ${MIN} `:' + ')+N(Math.abs(b))}`);   // voorschrift met kommagetallen
+function tarief(){
+  for(let t=0;t<3000;t++){
+    const a1=rnd(5,16), a2=rnd(1,9), b1=pick([0,10,20]), b2=b1+pick([10,20,30,40]), p=rnd(2,8);
+    if(a1-a2<4||(a1-a2)*p!==b2-b1) continue; const y=a1*p+b1; if(y%10||y>80) continue;
+    return {a1,a2,b1,b2,p,y,svg:plot({x0:0,x1:10,y0:0,y1:100,sx:1,sy:10,u:31,uy:25,xl:'x (aantal km)',yl:'prijs (euro)',lines:[{a:a1,b:b1,lab:'A'},{a:a2,b:b2,lab:'B',col:'var(--f2)'}]})};
+  }
+  throw Error('geen tarief');
+}
+/* twee rechten die elkaar snijden in het roosterpunt (p, q) */
+function kruis(){
+  for(let t=0;t<800;t++){
+    const p=rnd(-3,3), q=rnd(-3,3), a=pick(SL_MINI), c=pick(SL_MINI); if(Math.abs(val(a)-val(c))<1) continue;
+    const b=sub(q,mul(a,p)), d=sub(q,mul(c,p)); if(!isInt(b)||!isInt(d)||Math.abs(b.n)>5||Math.abs(d.n)>5) continue;
+    try{ return {p,q,a,b,c,d,svg:big2(a,b,c,d)}; }catch(e){}
+  }
+  throw Error('geen kruis');
+}
+function rechte(lijst=SL_GRAF,b0){   // rechte met gehele b en minstens 3 roosterpunten in beeld
+  for(let t=0;t<400;t++){
+    const a=pick(lijst), b=b0!=null?b0:rnz(-4,4), pts=[];
+    for(let x=-6;x<=6;x++){ const y=val(a)*x+b; if(Math.abs(y-Math.round(y))<1e-9&&Math.abs(y)<=6) pts.push([x,Math.round(y)]); }
+    if(pts.length<3) continue;
+    try{ return {a,b,pts,svg:big1(a,b)}; }catch(e){}
+  }
+  throw Error('geen rechte');
+}
+const AFL_F = (a,b) => [[neg(a),b],[a,neg(b)],[div(1,a),b],[neg(a),neg(b)],[R(b).n!==0?b:neg(div(1,a)),R(b).n!==0?a:b],[neg(div(1,a)),b],[a,add(b,2)],[add(a,a),b]].filter(([p,q])=>R(p).n!==0);
+
+/* ===== Vragenbank ===== */
+const BANK = {
+/* ---------- 1.1  f(x) = ax ---------- */
+A1:{
+ tabel_ontbreekt(){ const a=pick([...SL_INT,R(4),R(-4),R(5),R(1,2),R(-1,2)]), xs=shuffle([-6,-4,-2,2,4,6,8]).slice(0,4).sort((p,q)=>p-q), i=rnd(0,3), ys=xs.map(x=>mul(a,x)), j=i===0?1:0;
+  return num(`Deze tabel hoort bij een functie van de vorm ${m_('f(x) = ax')}. Welk getal hoort op de plaats van het vraagteken?`, ys[i], '',
+   `Zoek eerst a met een volledige kolom: a = f(x) : x = ${P(ys[j])} : ${P(xs[j])} = ${H(a)}.<br>Dan is f(${H(xs[i])}) = ${P(a)} · ${P(xs[i])} = ${H(ys[i])}.`, {svg:horTab(xs,ys.map((y,k)=>k===i?'?':y))}); },
+ rico_tabel(){ const d=pick([1,1,2,3,4]), a=R(pick([-7,-5,-3,-2,-1,1,2,3,5,7]),d), xs=[-2*a.d,-a.d,a.d,3*a.d], ys=xs.map(x=>mul(a,x));
+  return num(`Deze tabel hoort bij een functie van de vorm ${m_('f(x) = ax')}. Bereken de richtingscoëfficiënt (rico) a.`, a, '',
+   `Bij f(x) = ax is a = f(x) : x, en dat is in elke kolom hetzelfde.<br>a = ${P(ys[3])} : ${P(xs[3])} = ${H(a)}`, {svg:horTab(xs,ys)}); },
+ rico_grafiek(){ const r=rechte(SL_GRAF,0), [x,y]=r.pts.filter(p=>p[0]>0)[0];
+  return num(`De grafiek gaat door de oorsprong. Wat is de richtingscoëfficiënt (rico) van de rechte?`, r.a, '',
+   `Neem een punt op een roosterpunt, bijvoorbeeld ${pt(x,y)}.<br>rico = ${frac('Δy','Δx')} = ${P(y)} : ${x} = ${H(r.a)}. De rechte ${val(r.a)>0?'stijgt, dus de rico is positief':'daalt, dus de rico is negatief'}.`, {svg:r.svg}); },
+ kies_grafiek(){ const a=pick(SL_MINI), w=[neg(a),div(1,a),neg(div(1,a)),add(a,a),R(3),R(-3),R(1,3)].filter(x=>!eq(x,a)), u=[]; w.forEach(x=>{ if(!u.some(y=>eq(x,y))) u.push(x); });
+  const alle=[a,...u.slice(0,3)], svgs=alle.map(x=>mini(x,0)), lb={}; alle.forEach((x,i)=>lb[svgs[i]]='grafiek van '+plain(vs(x,0)));
+  return mc(`Teken de grafiek van ${F(a,0)}. Welke grafiek is juist?`, svgs[0], svgs.slice(1),
+   `De grafiek gaat door de oorsprong ${pt(0,0)}. Voor x = ${a.d===1?1:2} is f(x) = ${H(mul(a,a.d===1?1:2))}: de rechte gaat ook door ${pt(a.d===1?1:2,mul(a,a.d===1?1:2))}.`, {figs:'graf',lab:c=>lb[c]}); },
+ kies_tabel(){ const a=pick([2,3,4,-2,-3]), c=rnd(1,4), xs=[1,2,3], T_=f=>horTab(xs,xs.map(f),'y');
+  return mc(`Welke tabel hoort bij een functie van de vorm ${m_('f(x) = ax')}?`, T_(x=>a*x), others(T_(x=>a*x),shuffle([T_(x=>a*x+c),T_(x=>x+c+3),T_(x=>x*x),T_(x=>12/x),T_(x=>a*x-c)])),
+   `Bij f(x) = ax is y : x in elke kolom hetzelfde getal. Hier is ${P(a)} : 1 = ${P(2*a)} : 2 = ${P(3*a)} : 3 = ${H(a)}.`, {figs:'tabs',lab:c=>{const d=document.createElement('div');d.innerHTML=c;return 'tabel x='+xs.join(';')+' y='+[...d.querySelectorAll('tr:last-child td')].map(t=>t.textContent).join(';');}}); },
+ toename(){ const a=pick([...SL_INT,R(4),R(-5),R(1,2),R(-1,2),R(3,2)]), k=a.d>1?pick([2,4,6]):pick([2,3,4,5]);
+  return num(`Gegeven is ${F(a,0)}. Je laat x met ${k} toenemen. Met hoeveel verandert f(x)? (Neemt f(x) af, geef dan een negatief getal.)`, mul(a,k), '',
+   `Als x met 1 toeneemt, verandert f(x) met de rico ${H(a)}. Neemt x met ${k} toe, dan verandert f(x) met ${k} · ${P(a)} = ${H(mul(a,k))}.`); },
+ rico_punten(){ const x1=rnd(-5,3), dx=pick([1,2,3,4,5]), y1=rnd(-6,6), dy=rnz(-8,8), x2=x1+dx, y2=y1+dy, a=R(dy,dx);
+  return num(`Een rechte gaat door twee punten. Bereken de richtingscoëfficiënt (rico) van de rechte.`, a, '',
+   `rico = ${frac('y₂ − y₁','x₂ − x₁')} = ${frac(`${H(y2)} − ${P(y1)}`,`${H(x2)} − ${P(x1)}`)} = ${frac(H(dy),dx)}${dx!==1&&a.d!==dx?' = '+H(a):''}${dx===1?' = '+H(a):''}`, {geg:[`punt A${pt(x1,y1)}`,`punt B${pt(x2,y2)}`],gevr:'de rico van rechte AB'}); },
+ punt_op(){ const a=pick([2,3,4,-2,-3,-4]), k=pick([2,3,4,-2,-3]), ok=pt(k,a*k), op=(x,y)=>y===a*x, c=[[a*k,k],[k,-a*k],[k,a+k],[a,k],[k,a*k+1]].filter(([x,y])=>!op(x,y)).map(([x,y])=>pt(x,y));
+  return mc(`Welk punt ligt op de grafiek van ${F(a,0)}?`, ok, others(ok,c), `Vul de x-waarde in en kijk of je de y-waarde krijgt: f(${H(k)}) = ${H(a)} · ${P(k)} = ${H(a*k)}, dus ${ok} ligt op de grafiek.`); },
+ steilst(){ const s=shuffle([1,2,3,4,5]).slice(0,4).map(x=>R(x*pick([1,-1]))); s[0]=pick([R(1,2),R(-1,2)]); const so=[...s].sort((p,q)=>Math.abs(val(q))-Math.abs(val(p)));
+  return mc('Welke functie heeft de <b>steilste</b> grafiek?', F(so[0],0), so.slice(1).map(x=>F(x,0)), `Hoe groter de absolute waarde van de rico, hoe steiler de rechte. Het teken zegt alleen of ze stijgt of daalt. Hier is |${H(so[0])}| = ${abs_(so[0])} het grootst.`); },
+ tf_a1(){ return tf([
+  ['De grafiek van <span class="m">f(x) = ax</span> gaat altijd door de oorsprong.', true, 'Waar. f(0) = a · 0 = 0, dus het punt (0, 0) ligt altijd op de grafiek.'],
+  ['De grafiek van <span class="m">f(x) = −2x</span> is een stijgende rechte.', false, 'Onwaar. De rico is −2. Een negatieve rico betekent een dalende rechte.'],
+  ['Als x met 1 toeneemt, verandert f(x) = ax met a.', true, 'Waar. Dat is precies de betekenis van de richtingscoëfficiënt.'],
+  ['Een horizontale rechte heeft rico 1.', false, 'Onwaar. Bij een horizontale rechte verandert y niet, dus de rico is 0.'],
+  ['Om de rico te berekenen deel je het verschil van de x-waarden door het verschil van de y-waarden.', false, 'Onwaar. Het is omgekeerd: rico = Δy : Δx (verschil van de y-waarden gedeeld door verschil van de x-waarden).'],
+  ['De grafiek van <span class="m">f(x) = 5x</span> is steiler dan de grafiek van <span class="m">f(x) = 2x</span>.', true, 'Waar. Hoe groter de absolute waarde van de rico, hoe steiler de rechte.'],
+ ]); },
+},
+/* ---------- 1.2  f(x) = ax + b ---------- */
+A2:{
+ ab_aflezen(){ const a=pick([...SL_INT,R(4),R(-5),R(1,2),R(-3,2),R(2,3)]), b=rnz(-9,9), wa=Math.random()<.5, s=`f(x) = ${H(b)} ${a.n<0?MIN:'+'} ${term(R(Math.abs(a.n),a.d),'x')}`;
+  return num(`Gegeven is ${m_(s)}. ${wa?'Wat is de richtingscoëfficiënt (rico) a?':`In de vorm ${m_('f(x) = ax + b')}: wat is b?`}`, wa?a:b, '',
+   `Zet het voorschrift in de vorm ax + b: ${F(a,b)}.<br>De rico is het getal bij x: a = ${H(a)}. De losse term is b = ${H(b)}.`); },
+ b_grafiek(){ const r=rechte([...SL_INT,...SL_HALF]);
+  return num(`De grafiek hoort bij een functie ${m_('f(x) = ax + b')}. Lees b af.`, r.b, '', `b is de y-waarde waar de rechte de y-as snijdt, dus f(0). De rechte snijdt de y-as in ${pt(0,r.b)}: b = ${H(r.b)}.`, {svg:r.svg}); },
+ rico_grafiek(){ const r=rechte(), [p,q]=[r.pts[0],r.pts[1]];
+  return num(`Bepaal de richtingscoëfficiënt (rico) van deze rechte.`, r.a, '', `Neem twee roosterpunten op de rechte, bijvoorbeeld ${pt(...p)} en ${pt(...q)}.<br>rico = ${frac('Δy','Δx')} = ${frac(`${H(q[1])} − ${P(p[1])}`,`${H(q[0])} − ${P(p[0])}`)} = ${H(r.a)}`, {svg:r.svg}); },
+ kies_grafiek(){ const a=pick(SL_MINI), b=rnz(-3,3), cand=AFL_F(a,b).filter(([p,q])=>Math.abs(val(q))<=4&&isInt(q)), g=[[a,R(b)]];
+  for(const [p,q] of cand){ if(g.length<4&&!g.some(([x,y])=>eq(x,p)&&eq(y,q))){ g.push([R(p),R(q)]); } } if(g.length<4) throw Error('afleiders');
+  const svgs=g.map(([p,q])=>mini(p,q)), lb={}; g.forEach(([p,q],i)=>lb[svgs[i]]='grafiek van '+plain(vs(p,q)));
+  return mc(`Teken de grafiek van ${F(a,b)}. Welke grafiek is juist?`, svgs[0], svgs.slice(1),
+   `b = ${H(b)}: de rechte snijdt de y-as in ${pt(0,b)}.<br>De rico is ${H(a)}: ga ${a.d} naar rechts en ${Math.abs(a.n)} naar ${a.n>0?'boven':'onder'}. Zo kom je in ${pt(a.d,b+a.n)}.`, {figs:'graf',lab:c=>lb[c]}); },
+ kies_voorschrift(){ const r=rechte([...SL_INT,...SL_HALF]), c=F(r.a,r.b), q=r.pts.find(p=>p[0]!==0);
+  return mc('Welk voorschrift hoort bij deze grafiek?', c, others(c,AFL_F(r.a,r.b).map(([p,s])=>F(p,s))), `De rechte snijdt de y-as in ${pt(0,r.b)}, dus b = ${H(r.b)}.<br>Van ${pt(0,r.b)} naar ${pt(...q)}: rico = ${frac(`${H(q[1])} − ${P(r.b)}`,`${H(q[0])} − 0`)} = ${H(r.a)}.<br>Dus ${c}.`, {svg:r.svg}); },
+ nulwaarde(){ const a=pick([2,3,4,5,-2,-3,-4,-5]), b=rnz(-12,12), x0=R(-b,a);
+  return num(`Bereken de nulwaarde van ${F(a,b)}.`, x0, '', `De nulwaarde is de x waarvoor f(x) = 0.<br>${vs(a,b)} = 0 ⇒ ${term(a,'x')} = ${H(-b)} ⇒ x = ${H(-b)} : ${P(a)} = ${H(x0)}`); },
+ fwaarde(){ const a=pick([2,3,4,5,-2,-3,-4,-5,R(1,2),R(-1,2),R(3,2)].map(x=>R(x))), b=rnz(-9,9), k=a.d>1?pick([-6,-4,-2,2,4,6]):pick([-5,-4,-3,-2,2,3,4,5]), y=add(mul(a,k),b);
+  return num(`Gegeven is ${F(a,b)}. Bereken ${m_(`f(${H(k)})`)}.`, y, '', `Vervang x door ${H(k)}: f(${H(k)}) = ${P(a)} · ${P(k)} ${b<0?MIN:'+'} ${Math.abs(b)} = ${H(mul(a,k))} ${b<0?MIN:'+'} ${Math.abs(b)} = ${H(y)}`); },
+ origineel(){ const a=pick([2,3,4,5,-2,-3,-4]), x=pick([-6,-5,-4,-3,-2,2,3,4,5,6]), b=rnz(-9,9), y=a*x+b;
+  return num(`Gegeven is ${F(a,b)}. Voor welke x is ${m_(`f(x) = ${H(y)}`)}?`, x, '', `${vs(a,b)} = ${H(y)} ⇒ ${term(a,'x')} = ${H(y)} ${b<0?'+':MIN} ${Math.abs(b)} = ${H(y-b)} ⇒ x = ${H(y-b)} : ${P(a)} = ${H(x)}`); },
+ punt_op(){ const a=pick([2,3,-2,-3,4]), b=rnz(-6,6), k=pick([-3,-2,-1,2,3,4]), y=a*k+b, ok=pt(k,y), on=(p,q)=>q===a*p+b, c=[[k,a*k],[y,k],[k,a*k-b],[-k,y],[k,y+2],[k+1,y]].filter(([p,q])=>!on(p,q)).map(([p,q])=>pt(p,q));
+  return mc(`Welk punt ligt op de grafiek van ${F(a,b)}?`, ok, others(ok,c), `Vul de x-waarde in: f(${H(k)}) = ${H(a)} · ${P(k)} ${b<0?MIN:'+'} ${Math.abs(b)} = ${H(y)}. Dus ${ok} ligt op de grafiek.`); },
+ evenwijdig(){ const a=pick([2,3,4,5,-2,-3,-4]), b=rnz(-5,5); let c; do c=rnz(-7,7); while(c===b);
+  const ok=F(a,c);
+  return mc(`De grafiek van welke functie is <b>evenwijdig</b> met de grafiek van ${F(a,b)}?`, ok, others(ok,shuffle([F(-a,b),F(R(1,a),c),F(a+1,b),F(-a,c),F(b===a?-a:b,a)])),
+   `Evenwijdige rechten hebben dezelfde rico. De rico is hier ${H(a)}, en alleen ${ok} heeft ook rico ${H(a)}.`); },
+ snijpunt_as(){ const a=pick([2,3,-2,-3,4,-4]), x0=rnz(-4,4), b=-a*x0, y=Math.random()<.5, ok=y?pt(0,b):pt(x0,0);
+  return mc(`In welk punt snijdt de grafiek van ${F(a,b)} de <b>${y?'y':'x'}-as</b>?`, ok, others(ok, y?[pt(b,0),pt(0,a),pt(x0,0),pt(0,-b)]:[pt(0,b),pt(-x0,0),pt(0,x0),pt(b,0),pt(a,0)]),
+   y?`Op de y-as is x = 0. f(0) = ${H(b)}, dus het snijpunt is ${ok}.`:`Op de x-as is y = 0. ${vs(a,b)} = 0 geeft x = ${H(x0)}, dus het snijpunt is ${ok}.`); },
+ tf_a2(){ return tf([
+  ['In <span class="m">f(x) = ax + b</span> is b de y-waarde waar de grafiek de y-as snijdt.', true, 'Waar. f(0) = a · 0 + b = b.'],
+  ['In <span class="m">f(x) = ax + b</span> is b de x-waarde waar de grafiek de x-as snijdt.', false, 'Onwaar. b hoort bij de y-as. De x-waarde op de x-as is de nulwaarde −b : a.'],
+  ['De grafiek van <span class="m">f(x) = 4 − 3x</span> is dalend.', true, 'Waar. De rico is −3, en dat is negatief.'],
+  ['De grafieken van <span class="m">f(x) = 2x + 1</span> en <span class="m">g(x) = 2x − 5</span> zijn evenwijdig.', true, 'Waar. Ze hebben dezelfde rico (2) en een andere b.'],
+  ['De grafiek van <span class="m">f(x) = x − 6</span> snijdt de y-as in (0, 6).', false, 'Onwaar. b = −6, dus het snijpunt is (0, −6).'],
+  ['Als je b vergroot en a gelijk houdt, schuift de rechte naar boven.', true, 'Waar. De rico blijft gelijk, dus de rechte blijft evenwijdig, maar ze snijdt de y-as hoger.'],
+  ['De nulwaarde van f is de x waarvoor f(x) = 0.', true, 'Waar. Daar snijdt de grafiek de x-as.'],
+ ]); },
+},
+/* ---------- 1.3  voorschriften opstellen ---------- */
+A3:{
+ rico_punt(){ const a=pick([2,3,4,5,-2,-3,-4]), p=rnz(-4,4), b=rnz(-8,8), q=a*p+b, ok=F(a,b);
+  if(q===0) throw Error('q'); return mc(`Een rechte heeft rico ${H(a)} en gaat door het punt ${pt(p,q)}. Wat is het voorschrift?`, ok, others(ok,[F(a,q),F(a,q+a*p),F(a,-b),F(-a,b),F(a,b+a)]),
+   `f(x) = ${vs(a,0)} + b. Vul het punt in: ${H(q)} = ${H(a)} · ${P(p)} + b ⇒ b = ${H(q)} ${a*p<0?'+':MIN} ${Math.abs(a*p)} = ${H(b)}.<br>Dus ${ok}.`); },
+ rico_punt_b(){ const a=pick([...[2,3,4,5,-2,-3,-4].map(x=>R(x)),R(1,2),R(-1,2),R(3,2)]), p=a.d>1?pick([-6,-4,-2,2,4,6]):rnz(-5,5), b=rnz(-9,9), q=add(mul(a,p),b);
+  return num(`Je stelt het voorschrift ${m_('f(x) = ax + b')} van een rechte op. Bereken b.`, b, '', `Vul a en het punt in: ${H(q)} = ${P(a)} · ${P(p)} + b ⇒ ${H(q)} = ${H(mul(a,p))} + b ⇒ b = ${H(b)}<br>Het voorschrift is ${F(a,b)}.`, {geg:[`rico a = ${H(a)}`,`de rechte gaat door P${pt(p,q)}`],gevr:'b'}); },
+ twee_punten(){ const a=pick([2,3,4,-2,-3,-4]), b=rnz(-7,7), x1=rnz(-4,2), x2=x1+pick([1,2,3]), y1=a*x1+b, y2=a*x2+b, ok=F(a,b);
+  if(x2===0) throw Error('x2'); return mc(`Welke functie heeft als grafiek de rechte door A${pt(x1,y1)} en B${pt(x2,y2)}?`, ok, others(ok,[F(-a,y1+a*x1),F(a,y2),F(a,-b),F(a,y1),F(-a,b),F(a,b+2)]),
+   `Stap 1: rico = ${frac(`${H(y2)} − ${P(y1)}`,`${H(x2)} − ${P(x1)}`)} = ${H(a)}<br>Stap 2: vul A in: ${H(y1)} = ${H(a)} · ${P(x1)} + b ⇒ b = ${H(b)}<br>Dus ${ok}.`); },
+ twee_punten_b(){ const a=pick([2,3,4,5,-2,-3,-4].map(x=>R(x)).concat([R(1,2),R(-1,2),R(3,2)])), b=rnz(-8,8), x1=a.d*rnd(-2,0)-a.d, x2=x1+a.d*pick([2,3]), y1=add(mul(a,x1),b), y2=add(mul(a,x2),b);
+  if(x2===0) throw Error('x2'); return num(`Een rechte gaat door twee punten. Het voorschrift is ${m_('f(x) = ax + b')}. Bereken b.`, b, '', `Stap 1: rico a = ${frac(`${H(y2)} − ${P(y1)}`,`${H(x2)} − ${P(x1)}`)} = ${H(a)}<br>Stap 2: vul A in: ${H(y1)} = ${P(a)} · ${P(x1)} + b ⇒ ${H(y1)} = ${H(mul(a,x1))} + b ⇒ b = ${H(b)}<br>Het voorschrift is ${F(a,b)}.`, {geg:[`punt A${pt(x1,y1)}`,`punt B${pt(x2,y2)}`],gevr:'b'}); },
+ tabel_voorschrift(){ const a=pick([2,3,4,-2,-3,-4]), b=rnz(-6,6), x1=pick([1,2]), xs=[x1,x1+1,x1+2,x1+3], ys=xs.map(x=>a*x+b), ok=F(a,b);
+  return mc('Welk voorschrift hoort bij deze tabel?', ok, others(ok,[F(a,ys[0]),F(b,a),F(-a,b),F(a,-b),F(a,b+1)]), `Als x met 1 toeneemt, verandert f(x) telkens met ${H(a)}: de rico is ${H(a)}.<br>Ga terug naar x = 0: b = ${H(ys[0])} ${a*x1<0?'+':MIN} ${Math.abs(a*x1)} = ${H(b)}.<br>Dus ${ok}.`, {svg:horTab(xs,ys)}); },
+ groei_voorschrift(){ const g=groei(), ok=FD(g.a,g.b);
+  return mc(`${g.txt}<br>Noem ${m_(g.x)} en f(x) ${g.c.g}. Welk voorschrift past hierbij?`, ok, others(ok,[FD(g.b,g.a),FD(-g.a,g.b),FD(g.a,-g.b),FD(-g.b,g.a)]),
+   `De beginwaarde is b = ${g.b} (bij x = 0). Per ${g.c.t1} verandert f(x) met ${N(g.a)}, dus de rico is a = ${N(g.a)}.<br>Dus ${ok}.`); },
+ groei_waarde(){ const g=groei(), x=rnd(3,g.c.mt), y=g.a*x+g.b;
+  return num(g.txt, dec(y), g.c.u, `f(x) = ${plain(FD(g.a,g.b)).slice(7)}<br>f(${x}) = ${N(g.a)} · ${x} + ${g.b} = ${N(y)} ${g.c.u}`, {geg:[`beginwaarde: ${g.b} ${g.c.u}`,`verandering per ${g.c.t1}: ${N(g.a)} ${g.c.u}`],gevr:`${g.c.g} ${g.c.tu==='km'?`bij ${x} km`:`na ${x} ${g.c.tu}`}`}); },
+ groei_wanneer(){ const g=groei(), x=rnd(3,g.c.mt), y=g.a*x+g.b;
+  return num(g.txt, x, g.c.tu, `f(x) = ${N(y)} ⇒ ${plain(FD(g.a,g.b)).slice(7)} = ${N(y)} ⇒ x = (${N(y)} − ${g.b}) : ${g.a<0?`(${N(g.a)})`:N(g.a)} = ${x}`, {geg:[`beginwaarde: ${g.b} ${g.c.u}`,`verandering per ${g.c.t1}: ${N(g.a)} ${g.c.u}`],gevr:`${g.c.tu==='km'?'bij hoeveel km':'na hoeveel '+g.c.tu} is ${g.c.g.replace(/ \(.*/,'')} ${N(y)} ${g.c.u}?`}); },
+ groei_betekenis(){ const g=groei(), wa=Math.random()<.5, gn=g.c.g.replace(/ \(.*/,''), Aa=`${g.a<0?'De afname':'De toename'} van ${gn} per ${g.c.t1}`, Bb=`${gn[0].toUpperCase()+gn.slice(1)} bij x = 0`, extra=[`${gn[0].toUpperCase()+gn.slice(1)} bij x = 1`,`De waarde van x waarvoor ${gn} nul is`];
+  const ok=wa?Aa:Bb;
+  return mc(`${g.c.wat} wordt gegeven door ${FD(g.a,g.b)}, met ${m_(g.x)} en f(x) = ${g.c.g}. Wat betekent het getal <b>${wa?N(Math.abs(g.a)):g.b}</b> in dit voorschrift?`, ok, others(ok,[wa?Bb:Aa,...extra]),
+   `Bij lineaire groei is de rico a de verandering per stap van x, en b de waarde bij x = 0. Hier: a = ${N(g.a)} en b = ${g.b}.`); },
+ groei_twee(){ const c=pick(GROEI.filter(x=>!x.af)), a=pick(c.a), b=pick(c.b), x1=rnd(2,4), x2=x1+pick([2,3,4,5]), y1=a*x1+b, y2=a*x2+b, begin=Math.random()<.5, bij=x=>c.tu==='km'?`bij ${x} km`:`na ${x} ${c.tu}`;
+  return num(`${c.wat} neemt <b>lineair</b> toe.`, dec(begin?b:a), c.u, `Toename per ${c.t1}: a = ${frac(`${N(y2)} − ${N(y1)}`,`${x2} − ${x1}`)} = ${frac(N(y2-y1),x2-x1)} = ${N(a)} ${c.u}`+(begin?`<br>Beginwaarde: b = ${N(y1)} − ${N(a)} · ${x1} = ${N(b)} ${c.u}`:''), {geg:[`${bij(x1)}: ${N(y1)} ${c.u}`,`${bij(x2)}: ${N(y2)} ${c.u}`],gevr:begin?'de beginwaarde (bij x = 0)':`de toename per ${c.t1}`}); },
+ groei_tabel(){ const a=pick([2,3,4,5]), b=rnd(3,9), xs=[0,1,2,3], T_=f=>horTab(xs,xs.map(f),'y'), ok=T_(x=>a*x+b);
+  return mc('Welke tabel toont <b>lineaire groei</b>?', ok, others(ok,shuffle([T_(x=>b*2**x),T_(x=>b+x*x),T_(x=>[b,b+a,b+3*a,b+6*a][x]),T_(x=>[b,b+1,b+3,b+4][x])])), `Bij lineaire groei is de toename bij elke stap even groot. Hier komt er telkens ${a} bij.`, {figs:'tabs',lab:c=>{const d=document.createElement('div');d.innerHTML=c;return 'tabel y='+[...d.querySelectorAll('tr:last-child td')].map(t=>t.textContent).join(';');}}); },
+},
+/* ---------- 2.1  vergelijkingen grafisch ---------- */
+B1:{
+ nul(){ for(;;){ const r=rechte([...SL_INT,...SL_HALF]), x0=div(-r.b,r.a); if(!isInt(x0)||Math.abs(x0.n)>5) continue;
+  return num(`Hier zie je de grafiek van f. Los grafisch op: ${m_('f(x) = 0')}.`, x0, '', `f(x) = 0 betekent: waar snijdt de grafiek de x-as? Dat is in ${pt(x0,0)}, dus x = ${H(x0)}.`, {svg:r.svg}); } },
+ fk(){ for(;;){ const r=rechte([...SL_INT,...SL_HALF]), p=pick(r.pts); if(p[0]===0||p[1]===0||Math.abs(p[0])>5||Math.abs(p[1])>5) continue;
+  return num(`Hier zie je de grafiek van f. Los grafisch op: ${m_(`f(x) = ${H(p[1])}`)}.`, p[0], '', `Zoek ${H(p[1])} op de y-as, ga horizontaal naar de rechte en lees de x-waarde af. Het punt is ${pt(...p)}, dus x = ${H(p[0])}.`, {svg:r.svg}); } },
+ fg(){ const k=kruis();
+  return num(`Los grafisch op: ${m_(`${vs(k.a,k.b)} = ${vs(k.c,k.d)}`)}.<br>De grafieken van ${F(k.a,k.b)} en ${F(k.c,k.d,'g')} zijn getekend.`, k.p, '', `De oplossing is de x-waarde van het snijpunt. De rechten snijden elkaar in ${pt(k.p,k.q)}, dus x = ${H(k.p)}.<br>Controle: f(${H(k.p)}) = ${H(k.q)} en g(${H(k.p)}) = ${H(k.q)}.`, {svg:k.svg}); },
+ snijpunt(){ const k=kruis(), ok=pt(k.p,k.q);
+  return mc('Wat zijn de coördinaten van het snijpunt van de grafieken van f en g?', ok, others(ok,[pt(k.q,k.p),pt(-k.p,k.q),pt(k.p,-k.q),pt(-k.p,-k.q),pt(k.p+1,k.q),pt(k.p,k.q+1),pt(k.p-1,k.q)]), `Lees eerst de x-waarde af, dan de y-waarde: ${ok}. In dat punt is f(x) = g(x).`, {svg:k.svg}); },
+ oplossing_is(){ const k=kruis(); if(k.p===k.q) throw Error('p=q'); const ok=m_(`x = ${H(k.p)}`);
+  return mc(`Wat is de oplossing van de vergelijking ${m_('f(x) = g(x)')}?`, ok, others(ok,[m_(`x = ${H(k.q)}`),m_(`x = ${H(-k.p)}`),m_(`x = ${H(k.p+k.q)}`),m_(`x = ${H(k.p+1)}`),m_(`x = ${H(k.p-1)}`),m_(`x = ${H(k.p+2)}`)]), `De rechten snijden elkaar in ${pt(k.p,k.q)}. De oplossing van de vergelijking is de <b>x-waarde</b> van dat snijpunt: x = ${H(k.p)}. De y-waarde ${H(k.q)} is de functiewaarde.`, {svg:k.svg}); },
+ aantal(){ const t=rnd(0,2), a=pick([2,3,4,-2,-3]), b=rnz(-6,6); let c,d; if(t===0){ c=a; do d=rnz(-6,6); while(d===b); } else { do c=pick([1,2,3,4,-1,-2,-3]); while(c===a); d=t===1?rnz(-6,6):b; }
+  const O=['Geen enkele','Precies één','Oneindig veel'], ok=c===a?O[0]:O[1];
+  return mc(`Je tekent de grafieken van ${F(a,b)} en ${F(c,d,'g')}. Hoeveel oplossingen heeft de vergelijking ${m_('f(x) = g(x)')}?`, ok, O.filter(x=>x!==ok), c===a?`Beide rechten hebben rico ${H(a)} maar een andere b. Ze zijn evenwijdig en snijden elkaar nergens: geen oplossing.`:`De rico’s ${H(a)} en ${H(c)} zijn verschillend. De rechten snijden elkaar dus in precies één punt: één oplossing.`,{sorted:O}); },
+ tarief(){ const t=tarief();
+  return num('Twee firma’s verhuren een bestelwagen. De grafiek toont de prijs volgens het aantal km. Bij hoeveel km kosten A en B <b>evenveel</b>?', t.p, 'km', `De rechten snijden elkaar in ${pt(t.p,t.y)}. Bij ${t.p} km kosten A en B allebei ${t.y} euro.`, {svg:t.svg}); },
+ los_op(){ const a=rnd(3,6), c=pick([-2,-1,1,2]), x=rnz(-4,5), b=rnz(-6,6), d=a*x+b-c*x; if(d===0||Math.abs(d)>30) throw Error('d');
+  return num(`Los op: ${m_(`${vs(a,b)} = ${vs(c,d)}`)}.`, x, '', `Alle x naar links, de getallen naar rechts: ${term(a-c,'x')} = ${H(d-b)} ⇒ x = ${H(d-b)} : ${P(a-c)} = ${H(x)}.<br>Grafisch is dit de x-waarde van het snijpunt van ${F(a,b)} en ${F(c,d,'g')}.`); },
+ tf_b1(){ return tf([
+  ['De oplossing van <span class="m">f(x) = g(x)</span> is de x-waarde van het snijpunt van de twee grafieken.', true, 'Waar. In het snijpunt hebben f en g bij dezelfde x dezelfde waarde.'],
+  ['De oplossing van <span class="m">f(x) = 0</span> lees je af op de y-as.', false, 'Onwaar. f(x) = 0 is waar de grafiek de x-as snijdt. Je leest dus af op de x-as.'],
+  ['Als de grafieken van f en g evenwijdig zijn en niet samenvallen, heeft <span class="m">f(x) = g(x)</span> geen oplossing.', true, 'Waar. Evenwijdige rechten snijden elkaar niet.'],
+  ['Als de grafieken van f en g elkaar snijden in (2, 5), dan is x = 5 de oplossing van <span class="m">f(x) = g(x)</span>.', false, 'Onwaar. De oplossing is de x-waarde: x = 2.'],
+  ['Om <span class="m">f(x) = 3</span> grafisch op te lossen, kijk je waar de grafiek van f de horizontale rechte y = 3 snijdt.', true, 'Waar. De x-waarde van dat snijpunt is de oplossing.'],
+ ]); },
+},
+/* ---------- 2.2.1  ongelijkheden grafisch ---------- */
+B2:{
+ fg(){ const k=kruis(), s=pick(ONGK), o=oplDir(sub(k.a,k.c),s), ok=xo(o,k.p);
+  return mc(`Los grafisch op: ${m_(`f(x) ${ONG[s]} g(x)`)}.`, ok, ongOpt(o,k.p,Math.random()<.5?k.q:null), `Het snijpunt ligt bij x = ${H(k.p)}. Je zoekt waar de grafiek van f ${boven(s)} die van g ligt: ${o==='>'||o==='≥'?'rechts':'links'} van het snijpunt${/[≥≤]/.test(s)?' (het snijpunt hoort erbij)':''}. Dus ${ok}.`, {svg:k.svg}); },
+ fk(){ for(;;){ const r=rechte([...SL_INT,...SL_HALF]), p=pick(r.pts); if(p[0]===0||p[1]===0||Math.abs(p[0])>4||Math.abs(p[1])>5) continue; const s=pick(ONGK), o=oplDir(r.a,s), ok=xo(o,p[0]);
+  return mc(`Los grafisch op: ${m_(`f(x) ${ONG[s]} ${H(p[1])}`)}.`, ok, ongOpt(o,p[0],Math.random()<.5?p[1]:null), `f(x) = ${H(p[1])} bij x = ${H(p[0])}. De rechte ${val(r.a)>0?'stijgt':'daalt'}. De grafiek ligt ${boven(s)} de hoogte ${H(p[1])} voor ${ok}.`, {svg:r.svg}); } },
+ f0(){ for(;;){ const r=rechte([...SL_INT,...SL_HALF]), x0=div(-r.b,r.a); if(!isInt(x0)||Math.abs(x0.n)>4) continue; const s=pick(ONGK), o=oplDir(r.a,s), ok=xo(o,x0);
+  return mc(`Los grafisch op: ${m_(`f(x) ${ONG[s]} 0`)}.`, ok, ongOpt(o,x0,Math.random()<.5?R(r.b):null), `De nulwaarde is ${H(x0)}. De grafiek ligt ${boven(s)} de x-as voor ${ok}.`, {svg:r.svg}); } },
+ teken(){ for(;;){ const r=rechte([...SL_INT,...SL_HALF]), x0=val(div(-r.b,r.a)), k=pick([-4,-3,-2,-1,1,2,3,4]), y=val(r.a)*k+r.b; if(Math.abs(y)>6||(y!==0&&Math.abs(y)<0.99)) continue; const O=['positief','negatief','nul'], ok=y>0?O[0]:y<0?O[1]:O[2];
+  return mc(`Hier zie je de grafiek van f. Is ${m_(`f(${H(k)})`)} positief, negatief of nul?`, ok, O.filter(x=>x!==ok), `Bij x = ${H(k)} ligt de grafiek ${y>0?'boven':y<0?'onder':'op'} de x-as, dus f(${H(k)}) is ${ok}.`, {svg:r.svg,sorted:O}); } },
+ getal(){ const k=kruis(), s=pick(['>','<']), o=oplDir(sub(k.a,k.c),s), g=o==='>'?1:-1, ok=N(k.p+g*pick([1,2,3])), w=[k.p,k.p-g,k.p-2*g,k.p-3*g].map(x=>N(x));
+  return mc(`Welk getal is een oplossing van de ongelijkheid ${m_(`f(x) ${ONG[s]} g(x)`)}?`, ok, others(ok,[w[0],...shuffle(w.slice(1))]), `De oplossingen zijn alle x met ${xo(o,k.p)}. Daarvan staat alleen ${ok} in de lijst. Bij x = ${H(k.p)} is f(x) = g(x), dus dat telt niet mee bij ${ONG[s]}.`, {svg:k.svg}); },
+ tarief(){ const t=tarief(), b=Math.random()<.5, zin=[`Als je meer dan ${t.p} km rijdt`,`Als je minder dan ${t.p} km rijdt`], ok=b?zin[0]:zin[1];
+  return mc(`Twee firma’s verhuren een bestelwagen. De grafiek toont de prijs volgens het aantal km. Wanneer is <b>${b?'B goedkoper dan A':'A goedkoper dan B'}</b>?`, ok, [b?zin[1]:zin[0],`${b?'Als je meer dan':'Als je minder dan'} ${t.y} km rijdt`,'Altijd, hoeveel km je ook rijdt'],
+   `De rechten snijden elkaar bij ${t.p} km. De goedkoopste firma is de rechte die het <b>laagst</b> ligt. ${b?`Rechts van ${t.p} km ligt B lager`:`Links van ${t.p} km ligt A lager`}.`, {svg:t.svg}); },
+ welke(){ const k=kruis(), s=pick(ONGK), o=oplDir(sub(k.a,k.c),s), O=ONGK.map(z=>m_(`f(x) ${ONG[z]} g(x)`)), ok=O[ONGK.indexOf(s)];
+  return mc(`De oplossing van een ongelijkheid is: alle x met ${xo(o,k.p)}. Welke ongelijkheid is dat?`, ok, O.filter(x=>x!==ok), `Voor ${xo(o,k.p)} ligt de grafiek van f ${boven(s)} die van g${/[≥≤]/.test(s)?'. Het snijpunt zelf hoort erbij':'. Het snijpunt zelf hoort er niet bij'}: ${ok}.`, {svg:k.svg}); },
+ tf_b2(){ return tf([
+  ['<span class="m">f(x) &gt; g(x)</span> betekent: de grafiek van f ligt boven de grafiek van g.', true, 'Waar. Bij die x-waarden is de y-waarde van f groter dan die van g.'],
+  ['De oplossing van <span class="m">f(x) &lt; 0</span> vind je waar de grafiek van f links van de y-as ligt.', false, 'Onwaar. f(x) < 0 is waar de grafiek onder de x-as ligt.'],
+  ['Bij <span class="m">f(x) ≥ g(x)</span> hoort de x-waarde van het snijpunt bij de oplossingen.', true, 'Waar. In het snijpunt is f(x) = g(x), en ≥ laat gelijkheid toe.'],
+  ['Bij <span class="m">f(x) &gt; g(x)</span> hoort de x-waarde van het snijpunt bij de oplossingen.', false, 'Onwaar. In het snijpunt is f(x) = g(x), dus f(x) is daar niet groter dan g(x).'],
+  ['Een eerstegraadsongelijkheid zoals <span class="m">2x − 6 &gt; 0</span> heeft oneindig veel oplossingen.', true, 'Waar. Alle getallen groter dan 3 zijn oplossingen.'],
+ ]); },
+},
+/* ---------- 2.2.2  tekenverloop ---------- */
+B3:{
+ kies_tv(){ const a=pick([2,3,4,-2,-3,-4,1,-1]), x0=rnz(-5,5), p=a>0, ok=tv(x0,p), al=[[x0,p],[x0,!p],[-x0,p],[-x0,!p]], lb={}; al.forEach(z=>lb[tv(...z)]=tvLab(...z));
+  return mc(`Welk tekenverloop hoort bij ${F(a,-a*x0)}?`, ok, al.slice(1).map(z=>tv(...z)), `Nulwaarde: ${vs(a,-a*x0)} = 0 ⇒ x = ${H(x0)}.<br>De rico is ${H(a)}, dus ${p?'positief: de rechte stijgt. Links van de nulwaarde staat −, rechts +':'negatief: de rechte daalt. Links van de nulwaarde staat +, rechts −'}.`, {figs:'tabs',lab:c=>lb[c]}); },
+ lees_tv(){ const x0=rnd(-6,6), p=Math.random()<.5, s=pick(ONGK), o=oplDir(p?1:-1,s), ok=xo(o,x0);
+  return mc(`Dit is het tekenverloop van een eerstegraadsfunctie f. Los op: ${m_(`f(x) ${ONG[s]} 0`)}.`, ok, ongOpt(o,x0,x0!==0?-x0:null), `Je zoekt waar ${s==='>'||s==='≥'?'+':MIN} staat${/[≥≤]/.test(s)?' (en 0, want gelijkheid mag)':''}: ${o==='>'||o==='≥'?'rechts':'links'} van ${H(x0)}. Dus ${ok}.`, {svg:tv(x0,p)}); },
+ rico_tv(){ const x0=rnz(-5,5), p=Math.random()<.5, O=['a is positief','a is negatief','a is nul','Dat kan je niet weten'], ok=O[p?0:1];
+  return mc(`Dit is het tekenverloop van ${m_('f(x) = ax + b')}. Wat weet je over de rico a?`, ok, O.filter(x=>x!==ok), `De functie gaat van ${p?'− naar +, dus ze stijgt en a is positief':'+ naar −, dus ze daalt en a is negatief'}.`, {svg:tv(x0,p),sorted:O}); },
+ functie_tv(){ const a=pick([1,2,3,4]), x0=rnz(-5,5), p=Math.random()<.5, A=p?a:-a, ok=F(A,-A*x0);
+  return mc('Bij welke functie hoort dit tekenverloop?', ok, others(ok,[F(-A,A*x0),F(A,A*x0),F(-A,-A*x0)]), `Van ${p?'− naar +: de rico is positief':'+ naar −: de rico is negatief'}. De nulwaarde moet ${H(x0)} zijn: f(${H(x0)}) = ${H(A)} · ${P(x0)} ${-A*x0<0?MIN:'+'} ${Math.abs(A*x0)} = 0. Dus ${ok}.`, {svg:tv(x0,p)}); },
+ los_ongel(){ const a=pick([2,3,4,5,-2,-3,-4,-5]), x0=rnz(-5,5), b=-a*x0, s=pick(ONGK), o=oplDir(a,s), ok=xo(o,x0);
+  return mc(`Los op met het tekenverloop: ${m_(`${vs(a,b)} ${ONG[s]} 0`)}.`, ok, ongOpt(o,x0,Math.random()<.5?-x0:null), `Nulwaarde: x = ${H(x0)}. Rico ${H(a)} is ${a>0?'positief: links −, rechts +':'negatief: links +, rechts −'}.<br>Je zoekt ${s==='>'||s==='≥'?'+':MIN}${/[≥≤]/.test(s)?' (en 0)':''}: ${ok}.`); },
+ nul_tv(){ const a=pick([2,4,5,-2,-4,-5,3,-3]), b=rnz(-12,12), x0=R(-b,a);
+  return num(`Je maakt het tekenverloop van ${F(a,b)}. Welk getal hoort op de plaats van het vraagteken?`, x0, '', `Daar staat de nulwaarde: ${vs(a,b)} = 0 ⇒ ${term(a,'x')} = ${H(-b)} ⇒ x = ${H(x0)}.`, {svg:tv(x0,a>0,{x:1})}); },
+ teken_k(){ const x0=rnd(-4,4), p=Math.random()<.5, k=x0+pick([-5,-3,-2,-1,0,1,2,3,5]), O=['positief','negatief','nul'], sg=(k-x0)*(p?1:-1), ok=sg>0?O[0]:sg<0?O[1]:O[2];
+  return mc(`Dit is het tekenverloop van f. Is ${m_(`f(${H(k)})`)} positief, negatief of nul?`, ok, O.filter(x=>x!==ok), `${H(k)} ligt ${k<x0?'links van':k>x0?'rechts van':'precies op'} de nulwaarde ${H(x0)}${k===x0?'':`, en daar staat ${sg>0?'+':MIN}`}. Dus f(${H(k)}) is ${ok}.`, {svg:tv(x0,p),sorted:O}); },
+ verschil(){ const a=pick([3,4,5,2]), c=pick([-2,-1,1,2].filter(x=>x!==a)), sw=Math.random()<.5, [A,C]=sw?[c,a]:[a,c], x0=rnz(-4,4), b=rnz(-5,5), d=(A-C)*x0+b, s=pick(ONGK), o=oplDir(A-C,s), ok=xo(o,x0); if(d===0) throw Error('d');
+  return mc(`Los op: ${m_(`${vs(A,b)} ${ONG[s]} ${vs(C,d)}`)}.<div class="tip">Tip: breng alles naar het linkerlid en maak het tekenverloop.</div>`, ok, ongOpt(o,x0,Math.random()<.5?-x0:null), `Alles naar links: ${m_(`${vs(A-C,b-d)} ${ONG[s]} 0`)}. Nulwaarde: x = ${H(x0)}. De rico ${H(A-C)} is ${A-C>0?'positief: links −, rechts +':'negatief: links +, rechts −'}.<br>Je zoekt ${s==='>'||s==='≥'?'+':MIN}${/[≥≤]/.test(s)?' (en 0)':''}: ${ok}.`); },
+ tf_b3(){ return tf([
+  ['In het tekenverloop van een functie met een positieve rico staat links van de nulwaarde −.', true, 'Waar. De rechte stijgt: eerst onder de x-as (−), daarna erboven (+).'],
+  ['In het tekenverloop staat 0 onder de nulwaarde.', true, 'Waar. Bij de nulwaarde is f(x) = 0.'],
+  ['Het tekenverloop van <span class="m">f(x) = −x + 4</span> is + 0 − met nulwaarde 4.', true, 'Waar. −x + 4 = 0 geeft x = 4, en de rico −1 is negatief: van + naar −.'],
+  ['Het tekenverloop van <span class="m">f(x) = 2x + 6</span> heeft nulwaarde 3.', false, 'Onwaar. 2x + 6 = 0 geeft x = −3.'],
+  ['De oplossing van <span class="m">−2x + 8 &gt; 0</span> is x &gt; 4.', false, 'Onwaar. De nulwaarde is 4 en de rico is negatief: + staat links. De oplossing is x < 4.'],
+ ]); },
+},
+/* ---------- 3.1  gegroepeerde gegevens ---------- */
+C1:{
+ midden(){ const b=pick([4,5,6,10,20]), l=pick([0,1,2,3,4,5,6,7,8])*b+pick([0,0,40,100]), k={l,r:l+b};
+  return num(`Wat is het klassenmidden van de klasse ${kl(k)}?`, R(2*l+b,2), '', `Het klassenmidden is het gemiddelde van de twee grenzen: (${l} + ${l+b}) : 2 = ${N(l+b/2)}.`); },
+ breedte(){ const b=pick([4,5,6,8,10,20,25]), l=pick([10,20,30,50,100]), k=[0,1,2].map(i=>({l:l+i*b,r:l+(i+1)*b}));
+  return num(`Gegevens zijn verdeeld in de klassen ${k.map(kl).join(', ')}, … Wat is de klassenbreedte?`, b, '', `De klassenbreedte is het verschil tussen de bovengrens en de ondergrens: ${k[0].r} − ${k[0].l} = ${b}.`); },
+ welke_klasse(){ const D=dataset(), i=rnd(1,4), v=D.k[i].l, [w,o]=klKeuze(D,D.k[i]);
+  return mc(`Gegevens worden verdeeld in de klassen ${D.k.map(kl).join(', ')}. <span class="small muted">(${capKl(D.k[0])})</span><br>In welke klasse hoort het gegeven <b>${v}</b>?`, kl(D.k[i]), w, `${v} is een grens. De ondergrens hoort wel bij de klasse, de bovengrens niet. Dus ${v} hoort in ${kl(D.k[i])}.`, o); },
+ turven(){ const b=pick([5,10]), st=pick([10,20,30]), v=Array.from({length:16},()=>rnd(st,st+4*b-1)), i=rnd(0,3), k={l:st+i*b,r:st+(i+1)*b}; v[rnd(0,7)]=k.l; if(i<3) v[rnd(8,15)]=k.r; const n=v.filter(x=>x>=k.l&&x<k.r).length;
+  return num(`Hieronder staan 16 gegevens. Wat is de absolute frequentie van de klasse ${kl(k)}?<div class="cap">${capKl(k)}</div><div class="raw">${v.map(x=>`<span>${x}</span>`).join(' ')}</div>`, n, '', `Tel de gegevens die minstens ${k.l} en kleiner dan ${k.r} zijn: ${v.filter(x=>x>=k.l&&x<k.r).sort((p,q)=>p-q).join(', ')}. Dat zijn er ${n}.`); },
+ relatief(){ const D=dataset(), k=pick(D.k);
+  return num(`${D.txt} Bereken de relatieve frequentie van de klasse ${kl(k)} in procent.`, R(100*k.f,D.n), '%', `relatieve frequentie = ${frac('absolute frequentie','totaal')} = ${frac(k.f,D.n)} = ${N(k.f/D.n)} = ${N(100*k.f/D.n)} %`, {svg:freqTab(D,[AF])}); },
+ cum_abs(){ const D=dataset(), i=rnd(1,3), k=D.k[i];
+  return num(`${D.txt} Bereken de cumulatieve absolute frequentie van de klasse ${kl(k)}.`, k.cu, '', `Tel alle absolute frequenties op tot en met die klasse: ${D.k.slice(0,i+1).map(x=>x.f).join(' + ')} = ${k.cu}`, {svg:freqTab(D,[AF])}); },
+ cum_rel(){ const D=dataset(), i=rnd(1,3), k=D.k[i];
+  return num(`${D.txt} Bereken de cumulatieve relatieve frequentie van de klasse ${kl(k)} in procent.`, R(100*k.cu,D.n), '%', `Tot en met die klasse: ${D.k.slice(0,i+1).map(x=>x.f).join(' + ')} = ${k.cu} van de ${D.n}.<br>${frac(k.cu,D.n)} = ${N(100*k.cu/D.n)} %`, {svg:freqTab(D,[AF])}); },
+ ontbrekend(){ const D=dataset(), i=rnd(0,4), r=D.k.filter((_,j)=>j!==i).map(x=>x.f);
+  return num(`${D.txt} Eén absolute frequentie ontbreekt. Welk getal hoort op de plaats van het vraagteken?`, D.k[i].f, '', `De som van alle absolute frequenties is ${D.n}: ${D.n} − (${r.join(' + ')}) = ${D.n} − ${D.n-D.k[i].f} = ${D.k[i].f}`, {svg:freqTab(D,[[AF[0],(k,j)=>j===i?'?':k.f]])}); },
+ van_cum(){ const D=dataset(), i=rnd(1,4), k=D.k[i];
+  return num(`${D.txt} Je krijgt enkel de cumulatieve absolute frequenties. Hoe groot is de absolute frequentie van de klasse ${kl(k)}?`, k.f, '', `Trek de cumulatieve frequentie van de vorige klasse af: ${k.cu} − ${D.k[i-1].cu} = ${k.f}`, {svg:freqTab(D,[['cumulatieve abs. frequentie',k=>k.cu]])}); },
+ minder_dan(){ const D=dataset(), i=rnd(1,3), k=D.k[i];
+  return num(`${D.txt} Hoeveel ${D.c.wie} hebben een ${D.c.g} van <b>minder dan ${k.r} ${D.c.u}</b>?`, k.cu, D.c.wie, `Tel alle klassen onder ${k.r} op: ${D.k.slice(0,i+1).map(x=>x.f).join(' + ')} = ${k.cu}. Dat is de cumulatieve frequentie.`, {svg:freqTab(D,[AF])}); },
+ minstens(){ const D=dataset(), i=rnd(1,3), k=D.k[i], a=D.n-D.k[i-1].cu;
+  return num(`${D.txt} Hoeveel ${D.c.wie} hebben een ${D.c.g} van <b>minstens ${k.l} ${D.c.u}</b>?`, a, D.c.wie, `Tel alle klassen vanaf ${k.l} op: ${D.k.slice(i).map(x=>x.f).join(' + ')} = ${a}`, {svg:freqTab(D,[AF])}); },
+ rel_abs(){ const D=dataset({n:[20,40,50,200]}), k=pick(D.k);
+  return num(`Van ${D.n} ${D.c.wie} werd ${D.c.de} ${D.c.g} opgemeten. De tabel toont de relatieve frequenties. Hoeveel ${D.c.wie} zitten in de klasse ${kl(k)}?`, k.f, D.c.wie, `${N(100*k.f/D.n)} % van ${D.n} = ${N(k.f/D.n)} · ${D.n} = ${k.f}`, {svg:freqTab(D,[['relatieve frequentie',x=>N(100*x.f/D.n)+' %']])}); },
+ tf_c1(){ return tf([
+  ['De som van alle relatieve frequenties is 100 % (afgezien van afronding).', true, 'Waar. Samen vormen alle klassen het geheel: 1 of 100 %.'],
+  ['De cumulatieve absolute frequentie van de laatste klasse is gelijk aan het totale aantal gegevens.', true, 'Waar. Dan heb je alle frequenties opgeteld.'],
+  ['Cumulatieve frequenties kunnen van klasse tot klasse kleiner worden.', false, 'Onwaar. Je telt er telkens een frequentie (0 of meer) bij, dus ze worden nooit kleiner.'],
+  ['Als je enkel de frequentietabel met klassen krijgt, ken je de exacte waarde van elk gegeven.', false, 'Onwaar. Je weet alleen in welke klasse een gegeven ligt. Daarom werk je met klassenmiddens.'],
+  ['De relatieve frequentie is de absolute frequentie gedeeld door het totale aantal gegevens.', true, 'Waar. Je kan ze als breuk, kommagetal of percentage schrijven.'],
+ ]); },
+},
+/* ---------- 3.2.1  centrummaten ---------- */
+C2:{
+ modaal(){ const D=dataset(), k=D.k.reduce((p,q)=>q.f>p.f?q:p), [w,o]=klKeuze(D,k); o.svg=freqTab(D,[AF]);
+  return mc(`${D.txt} Wat is de modale klasse?`, kl(k), w, `De modale klasse is de klasse met de grootste absolute frequentie: ${kl(k)} met ${k.f} ${D.c.wie}.`, o); },
+ gemiddelde(){ const D=dataset({n:[20,25,50],ok:netGem});
+  return num(`${D.txt} Bereken het gemiddelde met behulp van de klassenmiddens. Geef het exacte resultaat (hoogstens 2 decimalen).`, dec(D.gem), D.c.u, `Vermenigvuldig elk klassenmidden met zijn frequentie en tel op:<br>${D.k.map(k=>`${k.f} · ${N(k.m)}`).join(' + ')} = ${N(D.som)}<br>Deel door het aantal gegevens: ${N(D.som)} : ${D.n} = ${N(D.gem)} ${D.c.u}`, {svg:freqTab(D,[AF])}); },
+ gemiddelde_kort(){ const D=dataset({n:[20,25,50],K:4,ok:netGem});
+  return num(`${D.txt} De klassenmiddens staan er al bij. Bereken het gemiddelde met de klassenmiddens. Geef het exacte resultaat (hoogstens 2 decimalen).`, dec(D.gem), D.c.u, `(${D.k.map(k=>`${k.f} · ${N(k.m)}`).join(' + ')}) : ${D.n} = ${N(D.som)} : ${D.n} = ${N(D.gem)} ${D.c.u}`, {svg:freqTab(D,[['klassen­midden',k=>N(k.m)],AF])}); },
+ mediaanklasse(){ const D=dataset({ok:D=>klaar(D,.5)}), k=klasseBij(D,.5), [w,o]=klKeuze(D,k); o.svg=freqTab(D,[AF]);
+  return mc(`${D.txt} In welke klasse ligt de mediaan (het middelste van de geordende gegevens)?`, kl(k), w, `Cumulatieve frequenties: ${D.k.map(x=>x.cu).join(', ')}. De helft van ${D.n} is ${N(D.n/2)}. De eerste klasse waarvan de cumulatieve frequentie daar voorbij gaat, is ${kl(k)}.`, o); },
+ mediaan_midden(){ const D=dataset({ok:D=>klaar(D,.5)}), k=klasseBij(D,.5);
+  return num(`${D.txt} Neem als benadering voor de mediaan het <b>klassenmidden van de klasse waarin de mediaan ligt</b>. Welk getal krijg je?`, dec(k.m), D.c.u, `Cumulatieve frequenties: ${D.k.map(x=>x.cu).join(', ')}. De helft van ${D.n} is ${N(D.n/2)}, dus de mediaan ligt in ${kl(k)}. Het klassenmidden is (${k.l} + ${k.r}) : 2 = ${N(k.m)}.`, {svg:freqTab(D,[AF])}); },
+ welke_maat(){ const ok=pick(['het gemiddelde','de mediaan']);
+  return mc('Welke maat is een <b>centrummaat</b>?', ok, ['de variatiebreedte','de standaardafwijking','de interkwartielafstand'], 'Centrummaten zijn het gemiddelde, de mediaan en de modus (of modale klasse). De andere drie zijn spreidingsmaten.'); },
+ hoe_gem(){ return mc('Hoe benader je het gemiddelde van gegevens die in klassen verdeeld zijn?', 'Elk klassenmidden maal zijn absolute frequentie, alles optellen en delen door het aantal gegevens',
+   ['Alle klassenmiddens optellen en delen door het aantal klassen','Alle absolute frequenties optellen en delen door het aantal klassen','Het klassenmidden van de klasse met de grootste frequentie nemen'],
+   'Elk gegeven in een klasse wordt vervangen door het klassenmidden. Een klasse met meer gegevens telt dus zwaarder mee.'); },
+ bijdrage(){ const D=dataset(), k=pick(D.k.filter(x=>x.f>1)); if(k.f*k.m>=1000) throw Error('te groot');
+  return num(`${D.txt} Voor het gemiddelde bereken je per klasse: absolute frequentie × klassenmidden. Welk product krijg je voor de klasse ${kl(k)}?`, dec(k.f*k.m), '', `Klassenmidden: (${k.l} + ${k.r}) : 2 = ${N(k.m)}<br>Product: ${k.f} · ${N(k.m)} = ${N(k.f*k.m)}`, {svg:freqTab(D,[AF])}); },
+ tf_c2(){ return tf([
+  ['De modale klasse is de klasse met de grootste frequentie (bij gelijke klassenbreedtes).', true, 'Waar. In die klasse zitten de meeste gegevens.'],
+  ['Het gemiddelde dat je met klassenmiddens berekent, is meestal een benadering.', true, 'Waar. Je kent de exacte gegevens niet en vervangt ze door het klassenmidden.'],
+  ['De mediaan verdeelt de geordende gegevens in twee even grote helften.', true, 'Waar. Ongeveer de helft ligt eronder en de helft erboven.'],
+  ['Het gemiddelde ligt altijd in de modale klasse.', false, 'Onwaar. Dat kan, maar het hoeft niet.'],
+  ['De mediaan is altijd gelijk aan het gemiddelde.', false, 'Onwaar. Een paar heel grote of heel kleine gegevens veranderen het gemiddelde sterk, maar de mediaan nauwelijks.'],
+ ]); },
+},
+/* ---------- 3.2.2  spreidingsmaten ---------- */
+C3:{
+ breedte(){ const D=dataset(), a=D.k[4].r-D.k[0].l;
+  return num(`${D.txt} Bereken de variatiebreedte. Neem hiervoor de <b>bovengrens van de laatste klasse min de ondergrens van de eerste klasse</b>.`, a, D.c.u, `${D.k[4].r} − ${D.k[0].l} = ${a} ${D.c.u}`, {svg:freqTab(D,[AF])}); },
+ breedte_ruw(){ const v=shuffle(Array.from({length:9},()=>rnd(12,60))), a=Math.max(...v)-Math.min(...v); if(a<5) throw Error('a');
+  return num(`Bereken de variatiebreedte van deze gegevens.<div class="raw">${v.map(x=>`<span>${x}</span>`).join(' ')}</div>`, a, '', `variatiebreedte = grootste − kleinste = ${Math.max(...v)} − ${Math.min(...v)} = ${a}`); },
+ ika(){ const q1=rnd(12,40), me=q1+rnd(3,12), q3=me+rnd(3,12), u=pick(['min','cm','kg']);
+  return num('Van een verdeling ken je de kwartielen. Bereken de interkwartielafstand.', q3-q1, u, `interkwartielafstand = Q₃ − Q₁ = ${q3} − ${q1} = ${q3-q1} ${u}`, {geg:[`Q₁ = ${q1} ${u}`,`mediaan = ${me} ${u}`,`Q₃ = ${q3} ${u}`],gevr:'de interkwartielafstand'}); },
+ ika_omg(){ const q1=rnd(12,40), d=rnd(8,25), u=pick(['min','cm','kg']);
+  return num('Van een verdeling ken je het eerste kwartiel en de interkwartielafstand. Bereken het derde kwartiel Q₃.', q1+d, u, `interkwartielafstand = Q₃ − Q₁ ⇒ Q₃ = Q₁ + interkwartielafstand = ${q1} + ${d} = ${q1+d} ${u}`, {geg:[`Q₁ = ${q1} ${u}`,`interkwartielafstand = ${d} ${u}`],gevr:'Q₃'}); },
+ kwartielklasse(){ const p=pick([.25,.75]), D=dataset({n:[20,40,60],ok:D=>klaar(D,p)}), k=klasseBij(D,p), [w,o]=klKeuze(D,k); o.svg=freqTab(D,[AF]);
+  return mc(`${D.txt} Onder het ${p<.5?'eerste kwartiel Q₁ ligt een kwart':'derde kwartiel Q₃ liggen drie kwart'} van de geordende gegevens. In welke klasse ligt ${p<.5?'Q₁':'Q₃'}?`, kl(k), w, `Cumulatieve frequenties: ${D.k.map(x=>x.cu).join(', ')}. ${p<.5?'Een kwart':'Drie kwart'} van ${D.n} is ${N(p*D.n)}. De eerste klasse waarvan de cumulatieve frequentie daar voorbij gaat, is ${kl(k)}.`, o); },
+ stdev(){ const D=dataset({n:[20,25,50],K:4,ok:netGem}), S=D.k.reduce((s,k)=>s+k.f*(k.m-D.gem)**2,0), s=Math.sqrt(S/D.n);
+  return num(`${D.txt} Bereken de standaardafwijking s met de klassenmiddens. Gebruik deze formule (delen door n = het aantal gegevens):${STDF}`, s, D.c.u,
+   `Som: ${D.k.map(k=>`${k.f} · (${N(k.m)} − ${N(D.gem)})²`).join(' + ')} = ${N(S,4)}<br>s = √(${N(S,4)} : ${D.n}) = √${N(S/D.n,4)} = ${N(s,2)} ${D.c.u}`, {svg:freqTab(D,[['klassen­midden',k=>N(k.m)],AF]),geg:[`x̄ = ${N(D.gem)} ${D.c.u}`,`n = ${D.n}`],gevr:'de standaardafwijking s',dec:2}); },
+ stdev_som(){ const n=pick([20,25,40,50]), S=rnd(120,2400,10), s=Math.sqrt(S/n);
+  return num(`Je berekent de standaardafwijking s van gegroepeerde gegevens. Gebruik deze formule (delen door n = het aantal gegevens):${STDF}De som in de teller is al berekend.`, s, '', `s = √(${S} : ${n}) = √${N(S/n,4)} = ${N(s,2)}`, {geg:[`som in de teller = ${S}`,`n = ${n}`],gevr:'de standaardafwijking s',dec:2}); },
+ vergelijk(){ const g=rnd(20,60), s1=rnd(15,35)/10, s2=s1+rnd(15,40)/10, sw=Math.random()<.5, [a,b]=sw?[s2,s1]:[s1,s2], m1=Math.random()<.5, O=['Bij groep A','Bij groep B','Bij beide evenveel, want het gemiddelde is gelijk','Dat kan je met deze gegevens niet weten'], ok=(m1===sw)?O[0]:O[1];
+  return mc(`Twee groepen hebben hetzelfde gemiddelde: ${g}. De standaardafwijking is ${N(a,1)} bij groep A en ${N(b,1)} bij groep B. Bij welke groep liggen de gegevens het ${m1?'<b>meest</b> verspreid':'<b>dichtst</b> rond het gemiddelde'}?`, ok, O.filter(x=>x!==ok), `Hoe groter de standaardafwijking, hoe meer de gegevens verspreid liggen rond het gemiddelde. ${N(Math.max(a,b),1)} > ${N(Math.min(a,b),1)}.`, {sorted:O}); },
+ welke_maat(){ const ok=pick(['de standaardafwijking','de variatiebreedte','de interkwartielafstand']);
+  return mc('Welke maat is een <b>spreidingsmaat</b>?', ok, ['het gemiddelde','de mediaan','de modus'], 'Spreidingsmaten zeggen hoe ver de gegevens uit elkaar liggen: variatiebreedte, interkwartielafstand en standaardafwijking. Gemiddelde, mediaan en modus zijn centrummaten.'); },
+ procent(){ const v=pick([['tussen het eerste kwartiel Q₁ en het derde kwartiel Q₃','50 %'],['onder het eerste kwartiel Q₁','25 %'],['onder het derde kwartiel Q₃','75 %']]), O=['25 %','50 %','75 %','100 %'];
+  return mc(`Hoeveel procent van de gegevens ligt ongeveer ${v[0]}?`, v[1], O.filter(x=>x!==v[1]), 'De kwartielen verdelen de geordende gegevens in vier delen van ongeveer 25 %. Onder Q₁ ligt 25 %, tussen Q₁ en Q₃ 50 %, onder Q₃ 75 %.', {sorted:O}); },
+ tf_c3(){ return tf([
+  ['De standaardafwijking kan negatief zijn.', false, 'Onwaar. Ze is een vierkantswortel van een gemiddelde van kwadraten, dus nooit negatief.'],
+  ['Als alle gegevens gelijk zijn, is de standaardafwijking 0.', true, 'Waar. Elk gegeven is dan gelijk aan het gemiddelde, dus er is geen spreiding.'],
+  ['De variatiebreedte hangt enkel af van het kleinste en het grootste gegeven.', true, 'Waar. Variatiebreedte = grootste − kleinste.'],
+  ['Twee groepen met hetzelfde gemiddelde hebben altijd dezelfde standaardafwijking.', false, 'Onwaar. Het gemiddelde zegt niets over hoe ver de gegevens uit elkaar liggen.'],
+  ['De interkwartielafstand is <span class="m">Q₃ − Q₁</span>.', true, 'Waar. Tussen Q₁ en Q₃ ligt ongeveer de middelste 50 % van de gegevens.'],
+ ]); },
+},
+};
+const STDF = `<span class="eq" style="font-size:1rem;font-weight:500">s = √( ${frac('n₁·(m₁ − x̄)² + n₂·(m₂ − x̄)² + …','n')} )</span><span class="small muted">nᵢ = absolute frequentie, mᵢ = klassenmidden, x̄ = gemiddelde</span><br>`;
+
+/* ===== Examen opbouwen ===== */
+function gen(t,id){ let err; for(let k=0;k<300;k++){ try{ const q=BANK[t][id](); q.topic=t; q.gid=t+'.'+id; return q; }catch(e){ err=e; } } throw err; }
+function buildExam(){
+  const qs=[];
+  for(const t of Object.keys(QUOTA)) shuffle(Object.keys(BANK[t])).slice(0,QUOTA[t]).forEach(id=>qs.push(gen(t,id)));
+  return qs;
+}
+/* tekst → exacte breuk {n,d} of null. Aanvaardt −, komma of punt, 3/4, x = 5, eenheid achteraan. */
+function parseQ(s){
+  if(s==null) return null;
+  let t=String(s).replace(/[−–—‒]/g,'-').replace(/[  ]/g,' ').replace(/[()]/g,'').trim();
+  t=t.replace(/^[a-zA-Z](\s*\d\s*)?\s*=\s*/,'').replace(/\s*(%|€|°|[a-zA-Z][a-zA-Z³²’'\/]*)\.?$/,'').trim();
+  t=t.replace(/^([-+])\s+/,'$1').replace(/\s*\/\s*/,'/');
+  let mix=t.match(/^([-+]?)(\d+)\s+(\d+)\/(\d+)$/);
+  if(mix){ if(+mix[4]===0) return null; const n=(+mix[2])*(+mix[4])+(+mix[3]); return R(mix[1]==='-'?-n:n,+mix[4]); }
+  if(/\s/.test(t)) return null;
+  const m=t.match(/^([-+]?)(\d+(?:[.,]\d*)?|[.,]\d+)(?:\/([-+]?)(\d+(?:[.,]\d+)?))?$/); if(!m) return null;
+  const D=x=>{ const [i,d='']=x.replace(',','.').split('.'); if((i+d).length>14) return null; return R(+(i+d)||0,10**d.length); };
+  let q=D(m[2]); if(!q) return null; if(m[4]!=null){ const e=D(m[4]); if(!e||e.n===0) return null; q=div(q,e); if(m[3]==='-') q=neg(q); }
+  return m[1]==='-'?neg(q):q;
+}
+function isCorrect(q,a){
+  if(q.type==='mc') return a===q.correct;
+  const v=parseQ(a); if(!v) return false;
+  if(q.dec!=null) return Math.abs(val(v)-q.answer) <= q.tol+1e-9;
+  return eq(v,q.answer);
+}
+const leeg = a => a==null || String(a).trim()==='';
+const plain = s => String(s).replace(/<span class="fr"><i>(.*?)<\/i><i>(.*?)<\/i><\/span>/g,'($1/$2)').replace(/<br>/g,' ').replace(/<[^>]+>/g,'').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&').replace(/­/g,'');
+const numTxt = q => { if(q.dec!=null) return N(q.answer,q.dec); const p=q.answer; if(p.d===1) return N(p.n); let d=p.d; while(d%2===0) d/=2; while(d%5===0) d/=5; return d===1 ? (q.topic[0]!=='C'?`${T(p)} (= ${N(p.n/p.d)})`:N(p.n/p.d)) : T(p); };
+const metU = (t,u) => t+(u?' '+u:'');
+const fmtAnswer = (q,a) => leeg(a)?'—':q.type==='mc'?q.choices[a]:metU(esc(a),q.unit);
+const fmtCorrect = q => q.type==='mc'?q.choices[q.correct]:metU(numTxt(q),q.unit);
+const kort = (q,a) => leeg(a)?'niets':q.type==='mc'?(q.labels?q.labels[a]:plain(q.choices[a])):metU(String(a).slice(0,30),q.unit);
+const kortJuist = q => q.type==='mc'?kort(q,q.correct):metU(numTxt(q),q.unit);
+
+/* ===== Opslag ===== */
+const mem={};
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(KEY+k); return v?JSON.parse(v):(k in mem?mem[k]:d); }catch(e){ return k in mem?mem[k]:d; } },
+  set(k,v){ mem[k]=v; try{ localStorage.setItem(KEY+k,JSON.stringify(v)); }catch(e){} },
+  del(k){ delete mem[k]; try{ localStorage.removeItem(KEY+k); }catch(e){} }
+};
+let S = store.get('state', null);
+const save = () => store.set('state', S);
+
+/* ===== Uitslag doorsturen (ntfy) ===== */
+let bezig=false;
+async function flushResults(){
+  const el=()=>document.getElementById('sendstate');
+  if(LOKAAL){ if(el()) el().textContent='Lokale test: uitslag niet doorgestuurd.'; return; }
+  if(bezig) return; bezig=true;
+  try{
+    for(const it of store.get('outbox',[])){
+      let ok=false; try{ ok=(await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify(it.msg)})).ok; }catch(e){}
+      if(ok) store.set('outbox',store.get('outbox',[]).filter(x=>x.id!==it.id));
+    }
+  } finally { bezig=false; }
+  if(el()) el().textContent = store.get('outbox',[]).length ? 'Uitslag nog niet doorgestuurd (geen verbinding?) — wordt later opnieuw geprobeerd.' : 'Uitslag doorgestuurd.';
+}
+function kapBytes(s,max){ const e=new TextEncoder(); if(e.encode(s).length<=max) return s; while(e.encode(s).length>max-4) s=s.slice(0,-20); return s+'…'; }
+function queueResult(){
+  const r=S.result, n=S.questions.length;
+  const per=Object.keys(CH).map(c=>{ const ks=Object.keys(TOPICS).filter(t=>t[0]===c); return `${CH[c]}: ${r.ch[c][0]}/${r.ch[c][1]}\n`+ks.map(t=>`  - ${TOPICS[t]}: ${r.per[t][0]}/${r.per[t][1]}`).join('\n'); }).join('\n');
+  const fout=S.questions.map((q,i)=>isCorrect(q,S.answers[i])?null:`V${i+1} (${TOPICS[q.topic]})${q.tf?' «'+plain(q.text).replace('Waar of onwaar? ','').slice(0,90)+'»':''}: gaf ${kort(q,S.answers[i])} — juist: ${kortJuist(q)}`).filter(Boolean);
+  const msg={topic:NTFY_TOPIC, title:`${TEST?'TEST – ':''}Wiskunde 4EMT: ${r.score}/${n} (${r.pct}%)`,
+    message:kapBytes(`${new Date(r.end).toLocaleString('nl-BE')} · duur ${r.min} min\n\n${per}\n\n${fout.length?'Fout:\n'+fout.join('\n'):'Alles juist!'}`,3800),
+    tags:[r.pct>=50?'white_check_mark':'x'], priority:3};
+  const q=store.get('outbox',[]); q.push({id:Date.now()+'-'+Math.random().toString(36).slice(2),msg}); store.set('outbox',q);
+}
+
+/* ===== Schermen ===== */
+const app=document.getElementById('app');
+function render(){
+  if(!S || !S.questions) return renderStart();
+  if(S.finished) return S.reviewing ? renderReview() : renderResult();
+  renderQuestion();
+}
+function renderStart(){
+  const hist=store.get('hist',[]), tot=Object.values(QUOTA).reduce((s,x)=>s+x,0);
+  app.innerHTML=`<div class="card">
+    <h2>Proefexamen</h2>
+    ${TEST?'<p class="small" style="color:var(--bad)"><b>Testmodus</b>: deze poging telt niet mee.</p>':''}
+    <p class="muted">Leerstof: tot en met 3.2.2 (spreidingsmaten).</p>
+    <ul class="topics">${Object.keys(CH).map(c=>`<li>${CH[c]}<ul>${Object.keys(TOPICS).filter(t=>t[0]===c).map(t=>`<li>${TOPICS[t]} (${QUOTA[t]}&nbsp;vragen)</li>`).join('')}</ul></li>`).join('')}</ul>
+    <p class="small muted">${tot} vragen, geen tijdslimiet. Elk proefexamen heeft andere vragen en andere getallen. Neem een rekenmachine en kladpapier. Geef exacte antwoorden, tenzij de vraag zegt dat je moet afronden. Een breuk typ je als 3/4. Je mag terugbladeren tot je indient.</p>
+    <div class="row"><span></span><button class="pri" id="go">Start proefexamen</button></div>
+    ${hist.length?`<div class="hist"><b>Vorige pogingen</b><table class="tbl">${hist.slice(-8).reverse().map(h=>`<tr><td>${new Date(h.d).toLocaleDateString('nl-BE')} ${new Date(h.d).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'})}</td><td>${h.s}/${h.n} (${h.p}%)</td></tr>`).join('')}</table></div>`:''}
+  </div>`;
+  document.getElementById('go').onclick=()=>{ S={questions:buildExam(), answers:[], cur:0, start:Date.now(), finished:false}; save(); render(); window.scrollTo(0,0); };
+}
+function renderQuestion(vraagOpen){
+  const n=S.questions.length, i=S.cur, q=S.questions[i], a=S.answers[i];
+  const answered=S.questions.filter((_,k)=>!leeg(S.answers[k])).length;
+  let body='';
+  if(q.type==='mc') body=`<div class="choices ${q.figs?'figs '+q.figs:''}">${q.choices.map((c,k)=>`<button class="choice ${a===k?'sel':''}" data-k="${k}"><span class="k">${'ABCDE'[k]}</span><span>${c}</span></button>`).join('')}</div>`;
+  else body=`<div class="numrow"><button class="pm" id="pm" title="minteken" aria-label="minteken">+/−</button><input type="text" inputmode="decimal" id="inp" placeholder="antwoord" value="${leeg(a)?'':esc(a)}" autocomplete="off" aria-label="antwoord"><button class="pm" id="sl" title="breukstreep" aria-label="breukstreep">/</button><b>${q.unit}</b></div><div class="warn" id="warn"></div><div class="hint">${q.unit?'Typ alleen het getal, de eenheid staat er al. ':''}${q.dec!=null?'':'Niet afronden: typ een kommagetal of een breuk zoals 3/4. '}Negatief getal? Typ een minteken of tik op <span class="m">+/−</span>.</div>`;
+  const open=S.questions.map((_,k)=>leeg(S.answers[k])?k+1:0).filter(Boolean);
+  app.innerHTML=`<div class="bar"><i style="width:${answered/n*100}%"></i></div>
+   <div class="card">
+    <span class="tag">${TOPICS[q.topic]}</span>
+    <div class="muted small">Vraag ${i+1} van ${n}</div>
+    <div class="qtext">${q.text}</div>${q.svg||''}${q.gg||''}${body}
+    <div class="row"><button id="prev" ${i===0?'disabled':''}>← Vorige</button>
+      ${i<n-1?`<button class="pri" id="next">Volgende →</button>`:`<button class="pri" id="done">Indienen</button>`}</div>
+    ${vraagOpen&&open.length?`<div class="ask"><b>Nog niet beantwoord: vraag ${open.join(', ')}.</b> Toch indienen?<div class="row" style="margin-top:8px"><button id="nee">Nee, terug</button><button class="pri" id="ja">Ja, indienen</button></div></div>`:''}
+    <div class="dots">${S.questions.map((_,k)=>`<button data-go="${k}" class="${!leeg(S.answers[k])?'ans':''} ${k===i?'cur':''}">${k+1}</button>`).join('')}</div>
+   </div>`;
+  app.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{ S.answers[i]=+b.dataset.k; save(); const y=window.scrollY; renderQuestion(); window.scrollTo(0,y); });
+  const inp=document.getElementById('inp');
+  if(inp){
+    const warn=()=>{ document.getElementById('warn').textContent = leeg(inp.value)||/^[-−+]$|\/$|[,.]$/.test(inp.value.trim())||parseQ(inp.value) ? '' : 'Dit herken ik niet als getal.'; };
+    const upd=()=>{ S.answers[i]=inp.value; save(); warn(); document.querySelector('[data-go="'+i+'"]').classList.toggle('ans',!leeg(inp.value)); };
+    inp.oninput=upd; warn();
+    inp.onkeydown=e=>{ if(e.key==='Enter') (document.getElementById('next')||document.getElementById('done')).click(); };
+    document.getElementById('pm').onclick=()=>{ const v=inp.value.trim(); inp.value=/^[-−–]/.test(v)?v.replace(/^[-−–]\s*/,''):'-'+v; upd(); inp.focus(); };
+    document.getElementById('sl').onclick=()=>{ if(!inp.value.includes('/')&&inp.value.trim()) inp.value+='/'; upd(); inp.focus(); };
+    if(matchMedia('(pointer:fine)').matches) inp.focus();
+  }
+  const go=k=>{ S.cur=k; save(); renderQuestion(); window.scrollTo(0,0); };
+  document.getElementById('prev').onclick=()=>go(i-1);
+  const nx=document.getElementById('next'); if(nx) nx.onclick=()=>go(i+1);
+  const dn=document.getElementById('done'); if(dn) dn.onclick=()=>{ if(S.questions.some((_,k)=>leeg(S.answers[k]))) renderQuestion(true); else finish(); };
+  const ja=document.getElementById('ja'); if(ja){ ja.onclick=finish; document.getElementById('nee').onclick=()=>renderQuestion(); }
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+}
+function finish(){
+  if(S.finished) return;
+  const n=S.questions.length, per={}, ch={}; Object.keys(TOPICS).forEach(t=>per[t]=[0,0]); Object.keys(CH).forEach(c=>ch[c]=[0,0]);
+  let score=0; S.questions.forEach((q,i)=>{ const ok=isCorrect(q,S.answers[i]); per[q.topic][1]++; ch[q.topic[0]][1]++; if(ok){score++; per[q.topic][0]++; ch[q.topic[0]][0]++;} });
+  const end=Date.now();
+  S.result={score, pct:Math.round(score/n*100), per, ch, end, min:Math.max(1,Math.round((end-S.start)/60000))};
+  S.finished=true; S.reviewing=false; save();
+  const h=store.get('hist',[]); h.push({d:end,s:score,n,p:S.result.pct}); store.set('hist',h);
+  queueResult(); render(); window.scrollTo(0,0); flushResults();
+}
+const nieuw=()=>{ S=null; store.del('state'); render(); window.scrollTo(0,0); };
+function renderResult(){
+  const r=S.result, n=S.questions.length, p=r.pct;
+  const col=p>=50?'var(--ok)':'var(--bad)', bg=p>=50?'var(--okbg)':'var(--badbg)';
+  const msg=p>=85?'Uitstekend!':p>=70?'Goed bezig!':p>=50?'Geslaagd, maar er is nog werk.':'Nog even oefenen — bekijk zeker je fouten.';
+  app.innerHTML=`<div class="card">
+    <div class="score"><div class="ring" style="background:${bg};color:${col}">${r.score}/${n}</div>
+      <div><h2>${p}%</h2><p>${msg}</p><p class="small muted">Duur: ${r.min} min</p></div></div>
+    <table class="tbl">${Object.keys(CH).map(c=>`<tr><td><b>${CH[c]}</b></td><td><b>${r.ch[c][0]} / ${r.ch[c][1]}</b></td></tr>`+Object.keys(TOPICS).filter(t=>t[0]===c).map(t=>`<tr class="sub"><td>${TOPICS[t]}</td><td>${r.per[t][0]} / ${r.per[t][1]}</td></tr>`).join('')).join('')}</table>
+    <div class="row"><button id="new">Nieuw proefexamen</button><button class="pri" id="rev">Bekijk mijn antwoorden</button></div>
+    <p class="small muted" id="sendstate"></p>
+  </div>`;
+  document.getElementById('rev').onclick=()=>{ S.reviewing=true; save(); render(); window.scrollTo(0,0); };
+  document.getElementById('new').onclick=nieuw;
+}
+function renderReview(){
+  const r=S.result, n=S.questions.length;
+  app.innerHTML=`<div class="card"><div class="row" style="margin-top:0"><b>Jouw antwoorden · ${r.score}/${n}</b><button id="back">← Uitslag</button></div></div>`+
+   S.questions.map((q,i)=>{ const ok=isCorrect(q,S.answers[i]);
+     return `<div class="card rev ${ok?'ok':'bad'}"><span class="tag">${TOPICS[q.topic]}</span>
+       <div class="verd">Vraag ${i+1} · ${ok?'✓ Juist':'✗ Fout'}</div>
+       <div class="qtext">${q.text}</div>${q.svg||''}${q.gg||''}
+       <div class="ans mine"><b>Jouw antwoord:</b> ${fmtAnswer(q,S.answers[i])}</div>
+       ${ok?'':`<div class="ans right"><b>Juist antwoord:</b> ${fmtCorrect(q)}</div>`}
+       <div class="uitleg"><b>Uitwerking:</b> ${q.uitleg}</div></div>`; }).join('')+
+   `<div class="row"><button id="back2">← Uitslag</button><button class="pri" id="new">Nieuw proefexamen</button></div>`;
+  const back=()=>{ S.reviewing=false; save(); render(); window.scrollTo(0,0); };
+  document.getElementById('back').onclick=back; document.getElementById('back2').onclick=back;
+  document.getElementById('new').onclick=nieuw;
+}
+render();
+flushResults();
+</script>
+</body>
+</html>
